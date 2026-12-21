@@ -1,0 +1,24 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Original family photos stay local; only reviewed optimized derivatives belong in public/images/
+/fotos/
+
+# Local-only contact sheets, metadata dumps and review artifacts
+docs/local-only/
+*.exif.json
+*.metadata.json
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

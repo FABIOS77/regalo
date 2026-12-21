@@ -1,0 +1,183 @@
+.screen {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.2rem var(--gutter) 3.5rem;
+}
+
+.mosaicStrip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.35rem;
+  width: 100%;
+  max-width: var(--max-letter);
+  margin-bottom: 1.5rem;
+  opacity: 0.62;
+}
+
+.mosaicTile {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-mat);
+}
+
+.mosaicTileContain {
+  object-fit: contain;
+}
+
+.card {
+  width: 100%;
+  max-width: var(--max-letter);
+  padding: clamp(2rem, 5vw, 3.6rem) clamp(1.5rem, 4.5vw, 3.2rem);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(201, 169, 110, 0.28);
+  background: rgba(24, 29, 38, 0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-modal);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-champagne);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.4vw, 3.9rem);
+  font-weight: 500;
+  font-variant-numeric: lining-nums proportional-nums;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--text-ivory);
+}
+
+.rule {
+  width: 4.5rem;
+  height: 1px;
+  margin: 1.6rem auto;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  opacity: 0.8;
+}
+
+.letter {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  color: var(--text-secondary);
+  font-size: var(--text-body);
+  line-height: 1.75;
+}
+
+.greeting {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--text-ivory);
+}
+
+.paragraph {
+  margin: 0;
+}
+
+.signatureBlock {
+  margin-top: 0.9rem;
+  text-align: right;
+}
+
+.closing {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.signature {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--accent-champagne);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.85rem;
+  padding: 0 1.4rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-gold);
+  background: var(--accent-gold-faint);
+  color: var(--text-ivory);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  transition:
+    background-color var(--dur-hover) var(--ease-settle),
+    border-color var(--dur-hover) var(--ease-settle),
+    color var(--dur-hover) var(--ease-settle);
+}
+
+.primaryButton:hover {
+  background: var(--cta-fill-hover);
+  border-color: var(--cta-fill-hover);
+  color: var(--bg-void);
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.85rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  transition:
+    border-color var(--dur-hover) var(--ease-settle),
+    color var(--dur-hover) var(--ease-settle);
+}
+
+.secondaryButton:hover {
+  border-color: var(--border-strong);
+  color: var(--text-ivory);
+}
+
+@media (max-width: 520px) {
+  .mosaicStrip {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.25rem;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+}

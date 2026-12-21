@@ -1,0 +1,28 @@
+.canvasHost {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scene);
+  overflow: hidden;
+  background-color: var(--bg-void);
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-vignette);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 48%,
+    rgba(11, 14, 20, 0) 34%,
+    rgba(11, 14, 20, 0.56) 100%
+  );
+}
+
+.vignetteFinale {
+  background: radial-gradient(
+    ellipse 64% 64% at 50% 50%,
+    rgba(11, 14, 20, 0.78) 0%,
+    rgba(11, 14, 20, 0.62) 60%,
+    rgba(11, 14, 20, 0.84) 100%
+  );
+}
