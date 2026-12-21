@@ -97,7 +97,7 @@ export function buildFilmTimeline(
         const maxSec = epigraphText ? EXTENDED_MAX_BEAT_SEC : DEFAULT_MAX_BEAT_SEC;
         const durationSec =
           explicitDuration !== undefined
-            ? roundTenth(Math.max(minSec, explicitDuration))
+            ? roundTenth(Math.max(4.2, explicitDuration))
             : estimateReadingDuration(visibleText, { minSec, maxSec });
 
         const beatStart = roundTenth(cursor);
@@ -123,11 +123,11 @@ export function buildFilmTimeline(
       }
     } else {
       const explicitDuration = draft.readingDurationSec;
-      const minSec = draft.minDurationSec ?? (draft.id === 'la-historia-continua' ? 17.0 : 7.5);
+      const minSec = draft.minDurationSec ?? (draft.id === 'la-historia-continua' ? 17.0 : 4.8);
       const maxSec = draft.id === 'la-historia-continua' ? 20.0 : 12.0;
       const durationSec =
         explicitDuration !== undefined
-          ? roundTenth(Math.max(minSec, explicitDuration))
+          ? roundTenth(Math.max(3.5, explicitDuration))
           : estimateReadingDuration(draft.statement ?? draft.label, {
               minSec,
               maxSec,

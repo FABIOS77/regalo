@@ -187,43 +187,45 @@ function buildPhotoPoses(photos: MemoryPhoto[]): Map<string, FilmCardPose> {
     string,
     { x: number; y: number; z: number; ry: number; rx?: number; rz?: number }
   > = {
-    // Scene 2/3 — Celebraciones (warm corridor)
+    // Scene 2/3 — Celebraciones (5 photos, warm corridor)
     'foto-03': { x: 0, y: 0.15, z: -2.0, ry: 0 },
     'foto-01': { x: 4.4, y: 0.35, z: -5.4, ry: -0.18 },
     'foto-08': { x: -4.2, y: 0.05, z: -8.8, ry: 0.12 },
-    'foto-14': { x: 3.6, y: 0.25, z: -12.6, ry: -0.1 },
+    'foto-14': { x: 3.6, y: 0.25, z: -12.4, ry: -0.1 },
+    'foto-19': { x: -2.2, y: 0.1, z: -16.2, ry: 0.06 },
 
-    // Scene 4 — Lugares y horizontes (wide vista corridor)
-    'foto-09': { x: -2.4, y: 0.65, z: -17.5, ry: 0.14 },
-    'foto-04': { x: 4.2, y: -0.25, z: -21.2, ry: -0.16 },
-    'foto-02': { x: -3.6, y: 0.5, z: -24.8, ry: 0.15 },
-    'foto-06': { x: 3.2, y: 0.8, z: -28.4, ry: -0.14 },
-    'foto-15': { x: -1.4, y: 0.0, z: -32.2, ry: 0.06 },
+    // Scene 4 — Lugares y horizontes (5 photos, wide vista corridor)
+    'foto-09': { x: 3.2, y: 0.55, z: -21.0, ry: -0.14 },
+    'foto-04': { x: -3.8, y: -0.2, z: -24.8, ry: 0.15 },
+    'foto-02': { x: 3.6, y: 0.45, z: -28.6, ry: -0.14 },
+    'foto-06': { x: -3.2, y: 0.75, z: -32.4, ry: 0.14 },
+    'foto-15': { x: 1.6, y: 0.05, z: -36.2, ry: -0.06 },
 
-    // Scene 5 — Pequeños momentos (brighter lateral gallery)
-    'foto-07': { x: -4.5, y: 0.35, z: -36.8, ry: 0.14 },
-    'foto-17': { x: 2.8, y: 0.5, z: -38.8, ry: -0.1 },
-    'foto-05': { x: 5.4, y: 0.2, z: -41.6, ry: -0.15 },
-    'foto-10': { x: 0.2, y: -0.1, z: -45.8, ry: 0.0 },
+    // Scene 5 — Pequeños momentos (4 photos, brighter lateral gallery)
+    'foto-07': { x: -4.4, y: 0.35, z: -40.8, ry: 0.14 },
+    'foto-17': { x: 2.8, y: 0.45, z: -43.6, ry: -0.1 },
+    'foto-05': { x: -3.6, y: 0.2, z: -47.0, ry: 0.13 },
+    'foto-10': { x: 0.4, y: -0.1, z: -51.0, ry: 0.0 },
 
-    // Scene 6 — Junto al agua (serene descending water corridor)
-    'foto-18': { x: -3.8, y: 0.25, z: -50.2, ry: 0.1 },
-    'foto-16': { x: 3.4, y: 0.1, z: -53.8, ry: -0.1 },
-    'foto-12': { x: -0.4, y: -0.15, z: -57.8, ry: 0.02 },
-    'foto-11': { x: 3.8, y: 0.15, z: -61.8, ry: -0.08 },
-    'foto-13': { x: 0.0, y: 0.05, z: -66.2, ry: 0.0 },
+    // Scene 6 — Junto al agua (5 photos, serene descending water corridor)
+    'foto-18': { x: -3.8, y: 0.25, z: -55.4, ry: 0.1 },
+    'foto-16': { x: 3.4, y: 0.15, z: -59.0, ry: -0.1 },
+    'foto-12': { x: -0.4, y: -0.12, z: -63.0, ry: 0.02 },
+    'foto-11': { x: 3.8, y: 0.15, z: -67.0, ry: -0.08 },
+    'foto-13': { x: 0.0, y: 0.05, z: -71.4, ry: 0.0 },
   };
 
   const map = new Map<string, FilmCardPose>();
   const total = photos.length;
+  const innerCount = Math.min(8, Math.max(1, Math.floor(total * 0.44)));
 
   photos.forEach((photo, idx) => {
-    const zc = zoneCoords[photo.id] ?? { x: 0, y: 0, z: -idx * 3.5, ry: 0 };
-    const isInner = idx < 8;
-    const tierIndex = isInner ? idx : idx - 8;
-    const tierTotal = isInner ? 8 : Math.max(1, total - 8);
-    const angle = (tierIndex / tierTotal) * Math.PI * 2 + (isInner ? Math.PI / 8 : 0);
-    const finaleBaseZ = -75.2 + (isInner ? -0.4 : -2.8) + Math.cos(angle * 2) * 0.45;
+    const zc = zoneCoords[photo.id] ?? { x: (idx % 2 === 0 ? -2.8 : 2.8), y: 0.1, z: -2 - idx * 3.8, ry: 0 };
+    const isInner = idx < innerCount;
+    const tierIndex = isInner ? idx : idx - innerCount;
+    const tierTotal = isInner ? innerCount : Math.max(1, total - innerCount);
+    const angle = (tierIndex / tierTotal) * Math.PI * 2 + (isInner ? Math.PI / innerCount : 0);
+    const finaleBaseZ = -80.4 + (isInner ? -0.4 : -2.8) + Math.cos(angle * 2) * 0.45;
 
     map.set(photo.id, {
       pos: new THREE.Vector3(zc.x, zc.y, zc.z),
@@ -356,7 +358,7 @@ export class CinematicFilmScene {
     this.fog = new THREE.FogExp2(BG_OPENING.getHex(), 0.025);
     this.scene.fog = this.fog;
 
-    this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 145);
+    this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 165);
 
     const ambientLight = new THREE.AmbientLight(0xf3e2c5, 0.48);
     const keyLight = new THREE.DirectionalLight(0xeed4a6, 0.92);
@@ -402,7 +404,7 @@ export class CinematicFilmScene {
     this.scene.add(this.sculptureOpening.group);
 
     this.sculptureFinale = createSculpture35(this.isMobile, this.particleTexture);
-    this.sculptureFinale.group.position.set(0, 0.35, -73.8);
+    this.sculptureFinale.group.position.set(0, 0.35, -79.0);
     this.scene.add(this.sculptureFinale.group);
 
     this.buildCards();
@@ -455,7 +457,7 @@ export class CinematicFilmScene {
     };
 
     for (let i = 0; i < count; i += 1) {
-      const z = 14 - rand() * 98;
+      const z = 14 - rand() * 106;
       // Distribute stars broadly across foreground dust and deep backdrop cosmos
       const spreadX = rand() > 0.3 ? 28 : 14;
       const spreadY = rand() > 0.3 ? 16 : 9;
@@ -463,7 +465,7 @@ export class CinematicFilmScene {
       positions[i * 3 + 1] = (rand() - 0.5) * spreadY;
       positions[i * 3 + 2] = z;
 
-      if (z < -48 && z > -68) {
+      if (z < -53 && z > -74) {
         tmp.copy(rand() > 0.42 ? waterStar : ivory);
       } else {
         const pick = rand();
@@ -1016,11 +1018,11 @@ export class CinematicFilmScene {
     this.fog.density = 0.025 - playfulDip * 0.005 - finaleFog * 0.009;
 
     // 2. Sculptural "35" (Opening Scene 1 & Finale Scene 7) — skip CPU work when invisible
-    this.sculptureOpening.group.visible = t < s1.endSec + 1.0;
+    this.sculptureOpening.group.visible = t < s1.endSec + 0.8;
     if (this.sculptureOpening.group.visible) {
-      const openForm = easeOutCubic(Math.min(1, t / Math.min(3.2, s1.durationSec * 0.44)));
-      const openFadeOut = 1 - smoothstep(s1.endSec - 1.8, s1.endSec + 0.6, t);
-      this.sculptureOpening.update(openForm, openFadeOut, 0.94, t, this.reducedMotion);
+      const openForm = easeOutCubic(Math.min(1, t / Math.min(2.1, s1.durationSec * 0.44)));
+      const openFadeOut = 1 - smoothstep(s1.endSec - 1.3, s1.endSec + 0.5, t);
+      this.sculptureOpening.update(openForm, openFadeOut, 0.96, t, this.reducedMotion);
     }
 
     this.sculptureFinale.group.visible = t >= s7.startSec - 0.4;
@@ -1057,7 +1059,7 @@ export class CinematicFilmScene {
 
     if (t < s1.endSec) {
       const baseZ = aspect < 0.6 ? 16.4 : isPortrait ? 14.8 : 11.8;
-      const pushStart = Math.max(3.2, s1.endSec - 2.6);
+      const pushStart = Math.max(2.1, s1.endSec - 1.8);
       const push = easeOutCubic(smoothstep(pushStart, s1.endSec, t));
       this.camera.position.set(0, isPortrait ? -0.15 : 0.25, baseZ - push * (baseZ - scene1EndZ));
       this.camera.lookAt(0, scene1LookY, 3.2);
@@ -1067,13 +1069,13 @@ export class CinematicFilmScene {
       const p = smoothstep(s2.startSec, s2.endSec, t);
       this.tmpPrevPos.set(0, isPortrait ? -0.15 : 0.25, scene1EndZ);
       this.tmpPrevLook.set(0, scene1LookY, 3.2);
-      const blend = easeOutCubic(p);
+      const blend = easeOutCubic(Math.min(1, p * 1.25));
       this.camera.position.copy(this.tmpPrevPos).lerp(this.tmpCurrPos, blend);
-      this.tmpLook.copy(this.tmpPrevLook).lerp(this.tmpCurrLook, easeOutCubic(Math.min(1, p * 1.45)));
+      this.tmpLook.copy(this.tmpPrevLook).lerp(this.tmpCurrLook, easeOutCubic(Math.min(1, p * 1.65)));
       this.camera.lookAt(this.tmpLook);
 
-      // Portal starlight sweep during the opening dive into the album
-      const diveWindow = smoothstep(s2.startSec, s2.startSec + 3.2, t);
+      // Portal starlight sweep during the agile opening dive into the album
+      const diveWindow = smoothstep(s2.startSec, s2.startSec + Math.min(2.4, s2.durationSec * 0.36), t);
       if (diveWindow > 0.01 && diveWindow < 0.99) {
         transitionProgress = diveWindow;
         transitionIntensity = Math.sin(diveWindow * Math.PI) * 0.9;
@@ -1122,7 +1124,8 @@ export class CinematicFilmScene {
       }
     } else {
       // Scene 7: continuous FOV/aspect-aware pull-back framing all photos around the 35 sculpture
-      const lastCard = this.cardsById.get('foto-13')!;
+      const lastBeatPhotoId = this.focalBeats[this.focalBeats.length - 1]?.photoId ?? 'foto-13';
+      const lastCard = this.cardsById.get(lastBeatPhotoId) ?? this.cards[this.cards.length - 1];
       this.computeFocalCameraInto(lastCard, 1, 'junto-al-agua', this.tmpPrevPos, this.tmpPrevLook);
 
       const vFov = THREE.MathUtils.degToRad(this.camera.fov);
@@ -1132,10 +1135,10 @@ export class CinematicFilmScene {
       const halfSpanW = THREE.MathUtils.lerp(13.2, 8.9, portraitMix);
       const halfSpanH = THREE.MathUtils.lerp(7.8, 11.2, portraitMix);
       const reqDist = Math.max(halfSpanW / (tanH * 0.9), halfSpanH / (tanV * 0.84), 25.5);
-      const pullZ = -75.8 + reqDist;
+      const pullZ = -81.0 + reqDist;
 
       this.tmpCurrPos.set(0, 0.55, pullZ);
-      this.tmpCurrLook.set(0, 0.25, -74.8);
+      this.tmpCurrLook.set(0, 0.25, -80.0);
 
       const mix = easeOutCubic(finaleBlend);
       this.tmpVecB.copy(this.tmpPrevPos).lerp(this.tmpCurrPos, mix);
@@ -1151,23 +1154,24 @@ export class CinematicFilmScene {
         transitionProgress = finaleBlend;
         transitionIntensity = Math.sin(finaleBlend * Math.PI) * 0.85;
         this.tmpShimmerFrom.copy(lastCard.pose.pos);
-        this.tmpShimmerTo.set(0, 0.35, -73.8);
+        this.tmpShimmerTo.set(0, 0.35, -79.0);
         hasShimmerPath = true;
       }
     }
 
     // 4. Update all card transforms, smooth highlights, occlusion fade & finale morph
     const scene2Reveal = smoothstep(
-      s2.startSec + 0.2,
-      s2.startSec + Math.min(5.0, s2.durationSec * 0.5),
+      s2.startSec + 0.15,
+      s2.startSec + Math.min(3.4, s2.durationSec * 0.48),
       t,
     );
-    const scene2To3Blend = smoothstep(s2.endSec - 1.5, s2.endSec + 1.0, t);
+    const scene2To3Blend = smoothstep(s2.endSec - 1.2, s2.endSec + 0.8, t);
     const letterDim = smoothstep(
       storyContent.letterRevealSec - 1.5,
       storyContent.letterRevealSec + 1.8,
       t,
     );
+    const lastFocalPhotoId = this.focalBeats[this.focalBeats.length - 1]?.photoId ?? 'foto-13';
 
     let activeCardEntry: FilmCardEntry | null = null;
     let activeCardOpacity = 0;
@@ -1198,8 +1202,8 @@ export class CinematicFilmScene {
 
       if (t < s2.endSec) {
         if (card.photo.id === 'foto-03') {
-          targetOpacity = smoothstep(s2.startSec, s2.startSec + 2.6, t);
-          targetScale = 1.0 + smoothstep(s2.startSec + 3.0, s2.endSec - 0.2, t) * 0.035;
+          targetOpacity = smoothstep(s2.startSec, s2.startSec + 1.6, t);
+          targetScale = 1.0 + smoothstep(s2.startSec + 1.8, s2.endSec - 0.15, t) * 0.035;
           tint = 1.0;
           borderWeight = 1.0;
           borderOpacity = 0.96;
@@ -1239,7 +1243,7 @@ export class CinematicFilmScene {
           borderOpacity *= passedFade;
         }
       } else {
-        const isLastHero = card.photo.id === 'foto-13';
+        const isLastHero = card.photo.id === lastFocalPhotoId;
         const startScale = isLastHero ? 1.035 : 0.94;
         const startOpacity = isLastHero ? 1.0 : 0.0;
         const startTint = isLastHero ? 1.0 : 0.62;

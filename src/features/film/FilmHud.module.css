@@ -257,14 +257,25 @@
 }
 
 @media (max-width: 420px) {
+  .topBar {
+    gap: 0.4rem;
+  }
+
+  .topActions {
+    gap: 0.3rem;
+  }
+
   .chapterTag {
-    letter-spacing: 0.09em;
-    font-size: 0.72rem;
+    letter-spacing: 0.055em;
+    font-size: 0.68rem;
   }
 
   .skipBtn {
-    padding: 0 0.7rem;
-    font-size: 0.82rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0 0.6rem;
+    gap: 0.28rem;
+    font-size: 0.78rem;
   }
 
   .dockInner {

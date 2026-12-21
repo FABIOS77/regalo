@@ -43,7 +43,7 @@ export const anniversaryContent: AnniversaryContent = {
   audio: {
     enabled: 'auto',
     src: 'audio/fondo.mp3',
-    initialVolume: 0.24,
+    initialVolume: 0.4,
     label: 'Música de fondo',
   },
 };

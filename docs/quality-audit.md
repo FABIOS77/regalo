@@ -87,3 +87,27 @@
 ### 5.3 Nota sobre resolución de originales
 - Ningún archivo de `public/images/` ni de `fotos/` fue re-codificado en esta iteración.
 - `foto-14.webp` (`26.6 KB`, `480×360`) proviene de un original WhatsApp ya reducido a `480×360` (`22.6 KB`). Si Fabio consigue versiones originales de cámara (especialmente para `foto-14`, y opcionalmente `foto-06`/`10`/`12`/`13`/`16`), puede reemplazarlos en `fotos/` y ejecutar `npm run photos:process && npm run photos:verify` para regenerar derivados a `1920px` q88 sin metadatos.
+
+---
+
+## 6. Iteración 2 — 19 Originales HD, Apertura Más Ágil y Audio Nostálgico (`00-MASTER-PLAN`)
+
+### 6.1 Cambios integrados
+- **Wave 0 (`AGENT-0-PHOTOS-ORIGINALS`):**
+  - Reprocesamiento completo de las **19 fotografías** directamente desde `fotos/fotosOriginal/` (`71.01 MB`, solo lectura intacta) hacia `public/images/full/foto-01..19.webp` (`1920 px`, WebP q88 `smartSubsample: true`, `8.11 MB`) y `public/images/thumbs/foto-01..19.webp` (`760 px`, WebP q82, `1.18 MB`), con auto-rotación EXIF (`rotate()`), decodificación tolerante (`{ failOn: 'none' }` para `foto-13`), eliminación total de EXIF/GPS/XMP/IPTC/ICC y difuminado ampliado de matrícula verificado visualmente en `foto-10.webp`.
+  - Actualizado [photos.ts](file:///c:/Users/saldi/Documents/regalo/src/content/photos.ts) con dimensiones reales de las 19 fotos, textos preservados para las 13 mantenidas, `alt` y captions coherentes para las 5 reemplazadas (`foto-09`, `foto-15`, `foto-16`, `foto-17`, `foto-18`) y la nueva `foto-19` (`celebraciones`, `preserveFullFrame: true`).
+  - [verify-public-assets.mjs](file:///c:/Users/saldi/Documents/regalo/scripts/verify-public-assets.mjs) refactorizado para leer dinámicamente los IDs desde `src/content/photos.ts` (cero constantes `18` hardcodeadas) y bloquear fugas de nombres de cámara `IMG_YYYYMMDD_HHMMSS` en `public/` y `dist/`.
+  - Documentado el mapeo exacto en [photo-inventory.md](file:///c:/Users/saldi/Documents/regalo/docs/photo-inventory.md).
+- **Wave 1 (`AGENT-1-OPENING-PACING` + `AGENT-2-AUDIO-THEME`):**
+  - Apertura agilizada: Escena 1 (`35`) reducida de `7.5 s` a **`4.8 s`** (`-36 %`), Escena 2 (`foto-03`) de `10.5 s` a **`7.0 s`** (`-33 %`), Escena 3 beat 1 (`foto-03`) de `10.0 s` a **`6.2 s`** (`-38 %`), y `foto-01` de `6.0 s` a **`5.2 s`** (`-13 %`); mensajes largos conservan el cálculo pausado de `2.3 palabras/s` (`6.0–15.0 s`). Duración total con 19 fotos: **`175.2 s`** (`2:55`).
+  - [CinematicFilmScene.ts](file:///c:/Users/saldi/Documents/regalo/src/scene/CinematicFilmScene.ts) actualizado para 19 fotos sin constantes `18` (nueva posición dedicada de `foto-19`, corredor espaciado hasta `z = -71.4`, anfiteatro final dinámico `8 + 11` alrededor del `35` en `z = -79.0`, campo estelar extendido hasta `z = -92`).
+  - [useAmbientAudio.ts](file:///c:/Users/saldi/Documents/regalo/src/features/audio/useAmbientAudio.ts) y [AudioControl.tsx](file:///c:/Users/saldi/Documents/regalo/src/features/audio/AudioControl.tsx) actualizados con `preload="metadata"`, `loop = true`, volumen cálido `0.40`, fade-in suave (`1.5 s`) y fade-out (`0.8 s`) por `requestAnimationFrame`, desbloqueo en primer toque móvil y pulso champagne discreto cuando el autoplay está bloqueado.
+  - Detectada e integrada la pista local real `public/audio/fondo.mp3` (`3.45 MB`).
+
+### 6.2 Validaciones ejecutadas (`MERGE-GATE.md` aprobado al 100 %)
+- `npm run typecheck`: **PASS** (exit code `0`).
+- `node scripts/verify-public-assets.mjs` y `--dist`: **PASS** (`19/19` fotos verificadas, `38` WebP, `0` metadatos, `0` filtraciones; `dist/` = `13.92 MB` incluyendo `dist/audio/fondo.mp3`).
+- `npm run build`: **PASS** (`dist/index.html` con base `/regalo/`).
+- **Auditoría visual en vivo en Chrome (`1440×900`, `390×844`, `360×800`):**
+  - Verificadas visualmente `foto-19` nueva, las 5 reemplazadas (`foto-09`, `foto-15`, `foto-16`, `foto-17`, `foto-18`), difuminado completo de matrícula en `foto-10`, anfiteatro final de 19 fotos y galería editorial con 19 imágenes.
+  - Audio real `/regalo/audio/fondo.mp3` servido con `HTTP 206`, reproducción activada por toque real en `360×800` mostrando `Pausar música` + `Silenciar música` + `Final` junto a `PEQUEÑOS MOMENTOS` con **`29 px` de holgura** (`chapterClipped: false`, `headerCollision: false`, `overflowX: false`) y **`0` errores de consola/red**.

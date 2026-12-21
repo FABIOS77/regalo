@@ -1,4 +1,4 @@
-import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { Music2, Pause, Volume2, VolumeX } from 'lucide-react';
 import { storyContent } from '../../content/story';
 import type { AmbientAudioState } from './useAmbientAudio';
 import styles from './AudioControl.module.css';
@@ -9,8 +9,9 @@ interface AudioControlProps {
 
 /**
  * Compact audio control for both the film HUD and the secondary gallery.
- * Renders an accessible icon-only control below 640px to keep narrow mobile headers clutter-free,
- * and hides automatically when no local audio file is present (zero 404 errors).
+ * - Renders an accessible icon-only control below 640px to keep narrow mobile headers clutter-free.
+ * - Shows a gentle champagne pulse when audio is ready but paused by mobile autoplay policy.
+ * - Hides automatically when no local audio file is present (zero 404 errors).
  */
 export function AudioControl({ audio }: AudioControlProps) {
   if (!audio.configured) return null;
@@ -26,10 +27,15 @@ export function AudioControl({ audio }: AudioControlProps) {
   return (
     <>
       {audio.available && (
-        <div className={styles.controls} role="group" aria-label="Control de música">
+        <div
+          className={`${styles.controls} ${showEnablePrompt ? styles.controlsReady : ''}`}
+          role="group"
+          aria-label="Control de música"
+          data-audio-control="true"
+        >
           <button
             type="button"
-            className={`${styles.iconButton} ${audio.isPlaying ? styles.active : ''}`}
+            className={`${styles.iconButton} ${audio.isPlaying ? styles.active : ''} ${showEnablePrompt ? styles.readyPulse : ''}`}
             onClick={() => void audio.togglePlay()}
             aria-pressed={audio.isPlaying}
             aria-label={playToggleLabel}
@@ -38,7 +44,7 @@ export function AudioControl({ audio }: AudioControlProps) {
             {audio.isPlaying ? (
               <Pause size={16} aria-hidden="true" />
             ) : (
-              <Play size={16} aria-hidden="true" />
+              <Music2 size={16} aria-hidden="true" />
             )}
             {showEnablePrompt && (
               <span className={styles.label}>{storyContent.hud.enableMusicLabel}</span>

@@ -24,7 +24,7 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
     label: 'El número que lo celebra todo',
     shortLabel: '35 años',
     statement: 'Mamá y papá, esta historia merece una pausa.',
-    minDurationSec: 7.5,
+    readingDurationSec: 4.8,
     beats: [],
   },
   {
@@ -37,7 +37,7 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
     beats: [
       {
         photoId: 'foto-03',
-        minDurationSec: 10.5,
+        readingDurationSec: 7.0,
         subtitleOverride:
           'No caben treinta y cinco años en estas imágenes, pero cada una guarda un poco de ustedes.',
       },
@@ -50,8 +50,8 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
     shortLabel: 'Celebraciones',
     epigraph: 'Brindis, luz cálida y el placer de sentarse a celebrar.',
     beats: [
-      { photoId: 'foto-03' },
-      { photoId: 'foto-01' },
+      { photoId: 'foto-03', readingDurationSec: 6.2 },
+      { photoId: 'foto-01', readingDurationSec: 5.2 },
       {
         photoId: 'foto-08',
         minDurationSec: 9.0,
@@ -62,6 +62,7 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
         },
       },
       { photoId: 'foto-14' },
+      { photoId: 'foto-19' },
     ],
   },
   {
