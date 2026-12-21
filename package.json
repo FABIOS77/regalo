@@ -2,7 +2,7 @@
   "name": "regalo-35-aniversario",
   "private": true,
   "version": "1.0.0",
-  "description": "35 años de amor, miles de recuerdos — experiencia web estática de aniversario",
+  "description": "Todo lo que no cabe en una foto — cortometraje web 3D conmemorativo por el 35.º aniversario",
   "type": "module",
   "scripts": {
     "dev": "vite",

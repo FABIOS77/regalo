@@ -6,17 +6,65 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 5.2rem var(--gutter) 3.5rem;
+  padding: max(3.4rem, env(safe-area-inset-top) + 2.6rem) var(--gutter)
+    max(3.4rem, env(safe-area-inset-bottom) + 2.4rem);
+}
+
+.statementScreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-content);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4.5rem var(--gutter) calc(env(safe-area-inset-bottom) + 2.4rem);
+  background: linear-gradient(
+    0deg,
+    rgba(8, 10, 16, 0.92) 0%,
+    rgba(8, 10, 16, 0.52) 34%,
+    rgba(8, 10, 16, 0) 58%
+  );
+}
+
+.statementOnly {
+  max-width: 44rem;
+  text-align: center;
+  animation: fadeRise 750ms var(--ease-silk) both;
+}
+
+.statementTitle {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+  font-weight: 500;
+  font-variant-numeric: lining-nums proportional-nums;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--text-ivory);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
+}
+
+.statementText {
+  margin: 0.55rem auto 0;
+  max-width: 36rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.9vw, 1.38rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--accent-champagne);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
 }
 
 .mosaicStrip {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.35rem;
+  gap: 0.3rem;
   width: 100%;
   max-width: var(--max-letter);
-  margin-bottom: 1.5rem;
-  opacity: 0.62;
+  margin-bottom: 1rem;
+  opacity: 0.68;
 }
 
 .mosaicTile {
@@ -34,18 +82,19 @@
 
 .card {
   width: 100%;
-  max-width: var(--max-letter);
-  padding: clamp(2rem, 5vw, 3.6rem) clamp(1.5rem, 4.5vw, 3.2rem);
+  max-width: 40rem;
+  padding: clamp(1.35rem, 3.2vh, 2.3rem) clamp(1.3rem, 3.8vw, 2.75rem);
   border-radius: var(--radius-card);
   border: 1px solid rgba(201, 169, 110, 0.28);
-  background: rgba(24, 29, 38, 0.9);
+  background: rgba(20, 25, 34, 0.91);
   backdrop-filter: blur(10px);
   box-shadow: var(--shadow-modal);
   text-align: center;
+  animation: fadeRise 750ms var(--ease-silk) both;
 }
 
 .eyebrow {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.45rem;
   font-size: var(--text-eyebrow);
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -56,7 +105,7 @@
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5.4vw, 3.9rem);
+  font-size: clamp(1.95rem, 4.2vw, 3.05rem);
   font-weight: 500;
   font-variant-numeric: lining-nums proportional-nums;
   line-height: 1.06;
@@ -64,10 +113,20 @@
   color: var(--text-ivory);
 }
 
+.bridgeLine {
+  margin: 0.5rem auto 0;
+  max-width: 33rem;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.55vw, 1.18rem);
+  font-style: italic;
+  line-height: 1.36;
+  color: var(--accent-champagne);
+}
+
 .rule {
   width: 4.5rem;
   height: 1px;
-  margin: 1.6rem auto;
+  margin: 1rem auto;
   background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
   opacity: 0.8;
 }
@@ -76,16 +135,16 @@
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 0.8rem;
   color: var(--text-secondary);
-  font-size: var(--text-body);
-  line-height: 1.75;
+  font-size: clamp(0.92rem, 1vw, 1rem);
+  line-height: 1.66;
 }
 
 .greeting {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 500;
   color: var(--text-ivory);
 }
@@ -95,20 +154,20 @@
 }
 
 .signatureBlock {
-  margin-top: 0.9rem;
+  margin-top: 0.45rem;
   text-align: right;
 }
 
 .closing {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .signature {
-  margin: 0.2rem 0 0;
+  margin: 0.1rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   font-weight: 500;
   font-style: italic;
   color: var(--accent-champagne);
@@ -118,8 +177,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
+  gap: 0.7rem;
+  margin-top: 1.35rem;
 }
 
 .primaryButton {
@@ -128,7 +187,7 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.85rem;
-  padding: 0 1.4rem;
+  padding: 0 1.3rem;
   border-radius: var(--radius-btn);
   border: 1px solid var(--border-gold);
   background: var(--accent-gold-faint);
@@ -153,7 +212,7 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 2.85rem;
-  padding: 0 1.25rem;
+  padding: 0 1.15rem;
   border-radius: var(--radius-btn);
   border: 1px solid var(--border-subtle);
   background: transparent;
@@ -170,9 +229,19 @@
   color: var(--text-ivory);
 }
 
-@media (max-width: 520px) {
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
   .mosaicStrip {
-    grid-template-columns: repeat(6, 1fr);
     gap: 0.25rem;
   }
 

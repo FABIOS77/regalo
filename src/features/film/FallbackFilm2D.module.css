@@ -1,0 +1,113 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scene);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.75rem var(--gutter) 7.5rem;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(201, 169, 110, 0.08) 0%, transparent 62%),
+    var(--bg-void);
+  overflow: hidden;
+}
+
+.sceneWater {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 45%, rgba(110, 148, 190, 0.1) 0%, transparent 64%),
+    #091119;
+}
+
+.numeralWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  animation: gentleReveal 700ms var(--ease-silk) both;
+}
+
+.numeralSvg {
+  width: min(76vw, 26rem);
+  height: auto;
+}
+
+.photoFrame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(92vw, 58rem);
+  max-height: 100%;
+  padding: clamp(0.55rem, 1.8vw, 0.9rem);
+  border-radius: var(--radius-frame);
+  background: var(--bg-mat);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-focused);
+  animation: gentleReveal 580ms var(--ease-silk) both;
+}
+
+.photoFrameCompact {
+  max-width: min(88vw, 480px);
+  padding: clamp(0.9rem, 3vw, 1.65rem);
+}
+
+.photo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 14rem);
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.photoCompact {
+  max-width: min(100%, 440px);
+}
+
+.imageFallback {
+  padding: 2rem;
+  color: var(--text-secondary);
+  font-size: var(--text-ui);
+  text-align: center;
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .stage {
+    padding-top: 3.8rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .photo {
+    max-height: calc(100svh - 10rem);
+  }
+}
+
+@keyframes gentleReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .numeralWrap,
+  .photoFrame {
+    animation-duration: 180ms !important;
+    animation-name: fadeOnly !important;
+  }
+}
+
+@keyframes fadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

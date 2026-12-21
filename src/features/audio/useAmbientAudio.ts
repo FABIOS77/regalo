@@ -7,18 +7,22 @@ export interface AmbientAudioState {
   configured: boolean;
   isPlaying: boolean;
   isMuted: boolean;
+  autoplayBlocked: boolean;
   statusMessage: string;
-  play: () => Promise<void>;
+  play: () => Promise<boolean>;
   pause: () => void;
+  restart: () => Promise<void>;
+  attemptAutoplay: () => Promise<void>;
   togglePlay: () => Promise<void>;
   toggleMute: () => void;
 }
 
 /**
- * Optional local ambient audio hook.
- * - Zero autoplay before explicit user gesture.
- * - Checks Vite build-time local audio detection to avoid 404 console errors when no track is present.
- * - Handles play() rejections, mute/fade races, and runtime errors without disrupting the experience.
+ * Optional local ambient audio hook (H08).
+ * - Attempts gentle autoplay when the film begins if `public/audio/fondo.mp3` exists.
+ * - If blocked by the browser or missing, fails silently without pausing the film
+ *   or surfacing technical errors, leaving a discrete control to enable sound.
+ * - Respects manual user pause on film replay and prevents mid-fade pause/play races.
  */
 export function useAmbientAudio(config: AudioConfig): AmbientAudioState {
   const configured = useMemo(() => {
@@ -30,11 +34,14 @@ export function useAmbientAudio(config: AudioConfig): AmbientAudioState {
   const [runtimeFailed, setRuntimeFailed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeTimerRef = useRef<number | null>(null);
   const isMutedRef = useRef(false);
   const isPlayingRef = useRef(false);
+  const userPausedAudioRef = useRef(false);
+  const autoplayAttemptedRef = useRef(false);
   const listenersRef = useRef<{
     onError: () => void;
     onPause: () => void;
@@ -56,7 +63,7 @@ export function useAmbientAudio(config: AudioConfig): AmbientAudioState {
 
     const audio = new Audio(resolveAssetUrl(config.src));
     audio.loop = true;
-    audio.preload = 'none';
+    audio.preload = 'auto';
     audio.volume = 0;
 
     const onError = () => {
@@ -72,6 +79,7 @@ export function useAmbientAudio(config: AudioConfig): AmbientAudioState {
     const onPlay = () => {
       isPlayingRef.current = true;
       setIsPlaying(true);
+      setAutoplayBlocked(false);
     };
 
     audio.addEventListener('error', onError);
@@ -87,7 +95,7 @@ export function useAmbientAudio(config: AudioConfig): AmbientAudioState {
     (audio: HTMLAudioElement, targetVolume: number, onDone?: () => void) => {
       clearFade();
       const clampedTarget = Math.max(0, Math.min(1, targetVolume));
-      const steps = 12;
+      const steps = 10;
       const startVolume = audio.volume;
       const delta = (clampedTarget - startVolume) / steps;
       let currentStep = 0;
@@ -100,36 +108,59 @@ export function useAmbientAudio(config: AudioConfig): AmbientAudioState {
           clearFade();
           onDone?.();
         }
-      }, 45);
+      }, 40);
     },
     [clearFade],
   );
 
-  const play = useCallback(async () => {
+  const play = useCallback(async (): Promise<boolean> => {
     const audio = ensureAudioElement();
-    if (!audio) return;
+    if (!audio) return false;
     clearFade();
+    userPausedAudioRef.current = false;
     try {
       audio.muted = isMutedRef.current;
       await audio.play();
       isPlayingRef.current = true;
       setIsPlaying(true);
+      setAutoplayBlocked(false);
       fadeTo(audio, isMutedRef.current ? 0 : config.initialVolume);
+      return true;
     } catch {
       isPlayingRef.current = false;
       setIsPlaying(false);
+      setAutoplayBlocked(true);
+      return false;
     }
   }, [clearFade, config.initialVolume, ensureAudioElement, fadeTo]);
 
   const pause = useCallback(() => {
     const audio = audioRef.current;
+    userPausedAudioRef.current = true;
+    isPlayingRef.current = false;
+    setIsPlaying(false);
     if (!audio) return;
+    clearFade();
     fadeTo(audio, 0, () => {
       audio.pause();
-      isPlayingRef.current = false;
-      setIsPlaying(false);
     });
-  }, [fadeTo]);
+  }, [clearFade, fadeTo]);
+
+  const restart = useCallback(async () => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.currentTime = 0;
+    }
+    if (available && !autoplayBlocked && !userPausedAudioRef.current) {
+      await play();
+    }
+  }, [available, autoplayBlocked, play]);
+
+  const attemptAutoplay = useCallback(async () => {
+    if (!available || autoplayAttemptedRef.current || userPausedAudioRef.current) return;
+    autoplayAttemptedRef.current = true;
+    await play();
+  }, [available, play]);
 
   const togglePlay = useCallback(async () => {
     if (isPlayingRef.current) {
@@ -174,23 +205,28 @@ export function useAmbientAudio(config: AudioConfig): AmbientAudioState {
   }, [clearFade]);
 
   const statusMessage = runtimeFailed
-    ? 'No se pudo reproducir la música'
+    ? ''
     : !available
-      ? 'Sin música configurada'
+      ? ''
       : isPlaying
         ? isMuted
           ? 'Música silenciada'
           : 'Música en reproducción'
-        : 'Música en pausa';
+        : autoplayBlocked
+          ? 'Música lista para activar'
+          : 'Música en pausa';
 
   return {
     available,
     configured,
     isPlaying,
     isMuted,
+    autoplayBlocked,
     statusMessage,
     play,
     pause,
+    restart,
+    attemptAutoplay,
     togglePlay,
     toggleMute,
   };

@@ -1,4 +1,6 @@
-# Dirección creativa y editorial — «35 años de amor, miles de recuerdos»
+# Dirección creativa y editorial (referencia estética base — superada en flujo por H08)
+
+> **Actualización H08:** La narrativa, el storyboard automático de 7 escenas (`95 s`) y el comportamiento de reproducción sin portada de espera están definidos en [`docs/cinematic-storyboard.md`](./cinematic-storyboard.md), que es ahora la fuente de verdad del producto. Este documento conserva el sistema visual base (paleta, tipografía, tokens y criterios de proporción fotográfica) reutilizado por el cortometraje y por la galería editorial secundaria (`Explorar las fotografías con calma`).
 
 > Documento rector de dirección de arte, narrativa, sistema visual, comportamiento 3D y textos editables.  
 > Basado en `docs/PROJECT_BRIEF.md`, `ANTIGRAVITY_PROMPT.md` y la inspección visual y técnica de `docs/photo-inventory.md` (`foto-01` a `foto-18`).  

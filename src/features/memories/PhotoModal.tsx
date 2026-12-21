@@ -28,12 +28,15 @@ export function PhotoModal({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+  const handlersRef = useRef({ onClose, onPrev, onNext });
+  handlersRef.current = { onClose, onPrev, onNext };
   const [failedId, setFailedId] = useState<string | null>(null);
 
   const dateLabel = getVisibleDateLabel(photo);
   const hasError = failedId === photo.id;
   const counterText = anniversaryContent.controls.photoCounterLabel(currentIndex + 1, totalCount);
 
+  // Mount-only focus placement, scroll lock, and keyboard trap so Next/Prev never yank focus away
   useEffect(() => {
     closeButtonRef.current?.focus();
 
@@ -43,17 +46,17 @@ export function PhotoModal({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        handlersRef.current.onClose();
         return;
       }
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        onPrev();
+        handlersRef.current.onPrev();
         return;
       }
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        onNext();
+        handlersRef.current.onNext();
         return;
       }
       if (e.key === 'Tab' && dialogRef.current) {
@@ -86,7 +89,7 @@ export function PhotoModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [onClose, onNext, onPrev]);
+  }, []);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (e.touches.length !== 1) return;

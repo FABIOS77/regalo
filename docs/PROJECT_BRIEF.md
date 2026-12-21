@@ -3,8 +3,8 @@
 ## Propósito
 Crear un regalo digital por el 35.º aniversario de los padres de Fabio. La web debe sentirse íntima, elegante y especial, no como una galería genérica.
 
-## Concepto
-**35 años de amor, miles de recuerdos.** Una constelación de fotografías con profundidad 3D, recorrido temático, música opcional y cierre con una carta.
+## Concepto (actualizado en H08)
+**Todo lo que no cabe en una foto.** Cortometraje web conmemorativo automático de ~95 segundos en 3D (7 escenas que integran las 18 fotografías, escultura `35`, música opcional y cierre con carta editable), con opción final para repetir o explorar manualmente la galería editorial. Ver fuente de verdad en `docs/cinematic-storyboard.md`.
 
 ## Material disponible
 - Aproximadamente 18 fotos dentro de `fotos/` o `regalo/fotos/`.
@@ -23,5 +23,5 @@ Crear un regalo digital por el 35.º aniversario de los padres de Fabio. La web 
 2. No modificar originales.
 3. No publicar metadatos EXIF/GPS.
 4. Mantener texto, fotos y audio configurables sin tocar la escena 3D.
-5. Reproducir audio solo tras interacción voluntaria.
+5. Intentar reproducción de audio suavemente al iniciar; si el navegador la bloquea o falta la pista, continuar la película sin errores y mostrar un control discreto para activarla.
 6. No publicar ni hacer push sin aprobación explícita después de revisar la privacidad.

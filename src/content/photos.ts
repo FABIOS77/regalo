@@ -1,33 +1,33 @@
 import type { ChapterDefinition, MemoryPhoto } from './types';
 
 /**
- * Capítulos temáticos (orden no cronológico).
+ * Capítulos temáticos (usados en la vista secundaria "Explorar las fotografías con calma").
  * Fabio puede cambiar títulos, epígrafes o el orden sin tocar la escena 3D.
  */
 export const chapters: ChapterDefinition[] = [
   {
     id: 'celebraciones',
     shortLabel: 'Celebraciones',
-    title: 'Celebraciones y mesas compartidas',
+    title: 'Celebraciones y momentos compartidos',
     epigraph: 'Brindis, luz cálida y el placer de sentarse a celebrar.',
   },
   {
     id: 'horizontes',
-    shortLabel: 'Miradores',
-    title: 'Miradores y horizontes',
-    epigraph: 'Vistas amplias, luces encendidas y la calma de mirar lejos.',
+    shortLabel: 'Horizontes',
+    title: 'Lugares y horizontes',
+    epigraph: 'Los lugares cambian, las vistas son distintas y cada salida deja algo que merece quedarse.',
   },
   {
     id: 'color-pausas',
-    shortLabel: 'Color y pausas',
-    title: 'Rutas de color y pausas',
-    epigraph: 'Instantes alegres, colores vivos y descansos sencillos en el camino.',
+    shortLabel: 'Pequeños momentos',
+    title: 'Los pequeños momentos también cuentan',
+    epigraph: 'No todos los recuerdos necesitan una gran ocasión. A veces una pausa sencilla termina siendo una de las fotos que más nos gusta conservar.',
   },
   {
     id: 'playas-agua',
-    shortLabel: 'Playas y agua',
-    title: 'Playas y aguas claras',
-    epigraph: 'Arena abierta, agua serena y una tarde tranquila junto a la orilla.',
+    shortLabel: 'Junto al agua',
+    title: 'Un rato más junto al agua',
+    epigraph: 'Entre playas, agua y atardeceres, quedan pequeños instantes que ahora podemos volver a mirar.',
   },
 ];
 
@@ -40,7 +40,7 @@ export const chapters: ChapterDefinition[] = [
  * - Las notas internas de procedencia se mantienen fuera del bundle público en `docs/photo-inventory.md`.
  */
 export const photos: MemoryPhoto[] = [
-  // Capítulo 1 — Celebraciones y mesas compartidas (4)
+  // Escena 3 — Celebraciones y momentos compartidos (4)
   {
     id: 'foto-03',
     src: 'images/full/foto-03.webp',
@@ -91,7 +91,7 @@ export const photos: MemoryPhoto[] = [
     lowResolution: true,
   },
 
-  // Capítulo 2 — Miradores y horizontes (5)
+  // Escena 4 — Lugares y horizontes (5)
   {
     id: 'foto-09',
     src: 'images/full/foto-09.webp',
@@ -109,7 +109,7 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-04.webp',
     thumbnail: 'images/thumbs/foto-04.webp',
     alt: 'Dos personas adultas abrazadas detrás de una balaustrada clara, con un horizonte urbano iluminado de noche al fondo.',
-    caption: 'Las luces de la ciudad encendidas detrás de ustedes.',
+    caption: 'Las luces encendidas detrás de ustedes.',
     category: 'horizontes',
     width: 1440,
     height: 1080,
@@ -121,7 +121,7 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-02.webp',
     thumbnail: 'images/thumbs/foto-02.webp',
     alt: 'Dos personas adultas de pie y abrazadas en un muelle adoquinado frente a agua turquesa, con una gran embarcación blanca de cruceros detrás bajo un cielo despejado.',
-    caption: 'Frente al azul del agua, listos para seguir explorando.',
+    caption: 'Frente al agua azul, listos para seguir.',
     category: 'horizontes',
     width: 1080,
     height: 1440,
@@ -133,7 +133,7 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-06.webp',
     thumbnail: 'images/thumbs/foto-06.webp',
     alt: 'Autorretrato de dos personas adultas dentro de una cabina acristalada amarilla en altura, con vista panorámica de una bahía, edificios altos y cerros bajo cielo nublado.',
-    caption: 'Desde las alturas, con todo el paisaje por delante.',
+    caption: 'Desde lo alto, con todo el paisaje delante.',
     category: 'horizontes',
     width: 1296,
     height: 972,
@@ -145,7 +145,7 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-15.webp',
     thumbnail: 'images/thumbs/foto-15.webp',
     alt: 'Dos personas adultas sentadas en sillones oscuros alrededor de una mesa pequeña con flores, frente a un mural fotográfico en blanco y negro de maletas y una estación.',
-    caption: 'Un respiro tranquilo rodeados de maletas e historias por contar.',
+    caption: 'Un respiro tranquilo entre maletas y camino.',
     category: 'horizontes',
     width: 1440,
     height: 1080,
@@ -153,7 +153,7 @@ export const photos: MemoryPhoto[] = [
     sortOrder: 9,
   },
 
-  // Capítulo 3 — Rutas de color y pausas (4)
+  // Escena 5 — Los pequeños momentos también cuentan (4)
   {
     id: 'foto-07',
     src: 'images/full/foto-07.webp',
@@ -171,7 +171,7 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-17.webp',
     thumbnail: 'images/thumbs/foto-17.webp',
     alt: 'Dos personas adultas posando frente a una entrada multicolor estilo castillo flanqueada por columnas con figuras y palmeras bajo un cielo azul.',
-    caption: 'Una parada llena de color bajo el cielo azul.',
+    caption: 'Una parada llena de color bajo cielo azul.',
     category: 'color-pausas',
     width: 1080,
     height: 1440,
@@ -195,7 +195,7 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-10.webp',
     thumbnail: 'images/thumbs/foto-10.webp',
     alt: 'Dos personas adultas sentadas en una mesa azul frente a un quiosco amarillo y verde, cada una con un coco verde con popote.',
-    caption: 'Una pausa sencilla, agua de coco y buena compañía.',
+    caption: 'Una pausa sencilla: agua de coco y compañía.',
     category: 'color-pausas',
     width: 1440,
     height: 665,
@@ -204,13 +204,13 @@ export const photos: MemoryPhoto[] = [
     preserveFullFrame: true,
   },
 
-  // Capítulo 4 — Playas y aguas claras (5)
+  // Escena 6 — Un rato más junto al agua (5)
   {
     id: 'foto-18',
     src: 'images/full/foto-18.webp',
     thumbnail: 'images/thumbs/foto-18.webp',
     alt: 'Dos personas adultas de pie sobre una playa amplia de arena clara, con sombrillas de colores y el mar al fondo bajo un cielo azul.',
-    caption: 'Horizonte claro, playa abierta y otro recuerdo juntos.',
+    caption: 'Arena clara, playa abierta y un día sereno.',
     category: 'playas-agua',
     width: 1080,
     height: 1440,
@@ -222,7 +222,7 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-16.webp',
     thumbnail: 'images/thumbs/foto-16.webp',
     alt: 'Dos personas adultas de pie en la orilla de una playa de arena clara, con olas suaves y cielo azul despejado detrás.',
-    caption: 'Sol, arena y la calma de la orilla.',
+    caption: 'Sol, olas suaves y la calma de la orilla.',
     category: 'playas-agua',
     width: 1080,
     height: 1440,
@@ -234,7 +234,7 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-12.webp',
     thumbnail: 'images/thumbs/foto-12.webp',
     alt: 'Dos personas adultas dentro de agua clara verdosa rodeadas de peces pequeños, con escalones y una plataforma de madera al fondo.',
-    caption: 'Aguas tranquilas, peces cerca y un instante distinto.',
+    caption: 'Aguas claras, peces cerca y un instante distinto.',
     category: 'playas-agua',
     width: 1440,
     height: 665,
@@ -247,7 +247,7 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-11.webp',
     thumbnail: 'images/thumbs/foto-11.webp',
     alt: 'Dos personas adultas dentro de un arroyo de agua en movimiento rodeado de vegetación densa y pequeños saltos de agua.',
-    caption: 'Entre la vegetación y el agua en movimiento.',
+    caption: 'Entre el verde y el agua en movimiento.',
     category: 'playas-agua',
     width: 665,
     height: 1440,
@@ -270,3 +270,7 @@ export const photos: MemoryPhoto[] = [
 ];
 
 export const orderedPhotos: MemoryPhoto[] = [...photos].sort((a, b) => a.sortOrder - b.sortOrder);
+
+export const photosById: Record<string, MemoryPhoto> = Object.fromEntries(
+  orderedPhotos.map((photo) => [photo.id, photo]),
+);

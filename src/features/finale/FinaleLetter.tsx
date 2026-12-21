@@ -1,7 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { ArrowLeft, RotateCcw } from 'lucide-react';
-import gsap from 'gsap';
-import { anniversaryContent } from '../../content/anniversary';
+import { Images, RotateCcw } from 'lucide-react';
+import { storyContent } from '../../content/story';
 import type { MemoryPhoto } from '../../content/types';
 import { resolveAssetUrl } from '../../utils/assets';
 import styles from './FinaleLetter.module.css';
@@ -9,33 +7,36 @@ import styles from './FinaleLetter.module.css';
 interface FinaleLetterProps {
   photos: MemoryPhoto[];
   showMosaic: boolean;
-  reducedMotion: boolean;
-  onBackToJourney: () => void;
-  onBackToStart: () => void;
+  showLetterCard: boolean;
+  showActions: boolean;
+  onReplay: () => void;
+  onExplore: () => void;
 }
 
 export function FinaleLetter({
   photos,
   showMosaic,
-  reducedMotion,
-  onBackToJourney,
-  onBackToStart,
+  showLetterCard,
+  showActions,
+  onReplay,
+  onExplore,
 }: FinaleLetterProps) {
-  const cardRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (reducedMotion || !cardRef.current) return undefined;
-    const ctx = gsap.context(() => {
-      gsap.from(cardRef.current, {
-        y: 22,
-        opacity: 0,
-        duration: 0.95,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-    }, cardRef);
-    return () => ctx.revert();
-  }, [reducedMotion]);
+  if (!showLetterCard) {
+    return (
+      <section className={styles.statementScreen} aria-labelledby="finale-title">
+        <span className="sr-only" aria-live="polite">
+          {storyContent.finale.title}. {storyContent.scenes[6].statement}
+        </span>
+        <div className={styles.statementOnly}>
+          <p className={styles.eyebrow}>{storyContent.finale.eyebrow}</p>
+          <h1 id="finale-title" tabIndex={-1} className={styles.statementTitle}>
+            {storyContent.finale.title}
+          </h1>
+          <p className={styles.statementText}>{storyContent.scenes[6].statement}</p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={styles.screen} aria-labelledby="finale-title">
@@ -54,36 +55,44 @@ export function FinaleLetter({
         </div>
       )}
 
-      <article ref={cardRef} className={styles.card}>
-        <p className={styles.eyebrow}>{anniversaryContent.finale.eyebrow}</p>
+      <article className={styles.card}>
+        <span className="sr-only" aria-live="polite">
+          {showActions
+            ? `${storyContent.finale.title}. Historia completada; carta disponible.`
+            : `${storyContent.finale.title}. Carta de aniversario.`}
+        </span>
+        <p className={styles.eyebrow}>{storyContent.finale.eyebrow}</p>
         <h1 id="finale-title" tabIndex={-1} className={styles.title}>
-          {anniversaryContent.finale.title}
+          {storyContent.finale.title}
         </h1>
+        <p className={styles.bridgeLine}>{storyContent.scenes[6].statement}</p>
         <div className={styles.rule} aria-hidden="true" />
 
         <div className={styles.letter}>
-          <p className={styles.greeting}>{anniversaryContent.finale.greeting}</p>
-          {anniversaryContent.finale.paragraphs.map((paragraph, idx) => (
+          <p className={styles.greeting}>{storyContent.finale.greeting}</p>
+          {storyContent.finale.paragraphs.map((paragraph, idx) => (
             <p key={idx} className={styles.paragraph}>
               {paragraph}
             </p>
           ))}
           <div className={styles.signatureBlock}>
-            <p className={styles.closing}>{anniversaryContent.finale.closing}</p>
-            <p className={styles.signature}>{anniversaryContent.finale.signature}</p>
+            <p className={styles.closing}>{storyContent.finale.closing}</p>
+            <p className={styles.signature}>{storyContent.finale.signature}</p>
           </div>
         </div>
 
-        <div className={styles.actions}>
-          <button type="button" className={styles.primaryButton} onClick={onBackToJourney}>
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span>{anniversaryContent.controls.backToJourneyLabel}</span>
-          </button>
-          <button type="button" className={styles.secondaryButton} onClick={onBackToStart}>
-            <RotateCcw size={15} aria-hidden="true" />
-            <span>{anniversaryContent.controls.backToStartLabel}</span>
-          </button>
-        </div>
+        {showActions && (
+          <div className={styles.actions}>
+            <button type="button" className={styles.primaryButton} onClick={onReplay}>
+              <RotateCcw size={16} aria-hidden="true" />
+              <span>{storyContent.finale.actions.replayLabel}</span>
+            </button>
+            <button type="button" className={styles.secondaryButton} onClick={onExplore}>
+              <Images size={16} aria-hidden="true" />
+              <span>{storyContent.finale.actions.exploreLabel}</span>
+            </button>
+          </div>
+        )}
       </article>
     </section>
   );

@@ -1,0 +1,156 @@
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: max(0.75rem, env(safe-area-inset-top)) var(--gutter) 1.35rem;
+  background: linear-gradient(180deg, rgba(8, 10, 16, 0.88) 0%, rgba(8, 10, 16, 0.35) 60%, rgba(8, 10, 16, 0) 100%);
+}
+
+.chapterTag {
+  margin: 0;
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-champagne);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.92);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.controlBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(244, 239, 230, 0.16);
+  background: rgba(11, 14, 20, 0.86);
+  backdrop-filter: blur(8px);
+  color: var(--text-ivory);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  transition:
+    border-color var(--dur-hover) var(--ease-settle),
+    color var(--dur-hover) var(--ease-settle),
+    background-color var(--dur-hover) var(--ease-settle);
+}
+
+.controlBtn:hover {
+  border-color: var(--border-gold);
+  color: var(--accent-champagne);
+  background: rgba(24, 29, 38, 0.94);
+}
+
+.skipLabelFull {
+  display: none;
+}
+
+.skipLabelShort {
+  display: inline;
+}
+
+@media (min-width: 640px) {
+  .skipLabelFull {
+    display: inline;
+  }
+
+  .skipLabelShort {
+    display: none;
+  }
+}
+
+.progressDock {
+  position: relative;
+  width: 100%;
+  padding: 0 0 max(4px, env(safe-area-inset-bottom));
+  pointer-events: auto;
+}
+
+.progressTrackWrap {
+  position: relative;
+  height: 2.75rem;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  margin-bottom: 3px;
+  background: rgba(244, 239, 230, 0.18);
+  overflow: visible;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-champagne));
+  will-change: transform;
+}
+
+.marker {
+  position: absolute;
+  top: -1px;
+  width: 1px;
+  height: 5px;
+  background: rgba(244, 239, 230, 0.42);
+  pointer-events: none;
+}
+
+.rangeInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rangeInput:focus-visible + .track {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .chapterTag {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    max-width: 10rem;
+  }
+
+  .controlBtn {
+    padding: 0 0.65rem;
+    font-size: 0.82rem;
+  }
+}
