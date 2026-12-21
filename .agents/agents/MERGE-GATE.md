@@ -1,10 +1,11 @@
-# MERGE-GATE — Validación Iteración 2 (19 Originales HD + Ritmo Inicial + Audio)
+# MERGE-GATE — Validación Iteración 3 (22 Fotos + Fluidez sin Cambiar Audio ni Duración)
 
+- [ ] `git status` confirma que `public/audio/fondo.mp3` y `src/features/audio/*` **no fueron modificados**.
 - [ ] `npx tsc --noEmit` pasa con exit code `0`.
-- [ ] `node scripts/verify-public-assets.mjs` valida las 19 fotos (`full/` y `thumbs/`) sin errores.
-- [ ] `npm run build` genera `dist/` limpio y listo para GitHub Pages (`/regalo/`).
-- [ ] **Calidad de originales:** las 19 imágenes procesadas desde `fotosOriginal` se ven nítidas, con orientación EXIF correcta y sin artefactos de WhatsApp.
-- [ ] **Correspondencia foto ↔ mensaje:** las fotos reemplazadas y la nueva `foto-19` tienen textos coherentes y `alt` descriptivos.
-- [ ] **Ritmo de inicio:** la escena de apertura y `foto-01` avanzan más ágiles; los mensajes largos del resto siguen dando tiempo cómodo de lectura.
-- [ ] **Audio:** `AudioControl` y `useAmbientAudio.ts` reproducen con fade-in/out cuando el `.mp3` está en `public/audio/`, y no lanzan errores en consola si aún falta el archivo o si el navegador bloquea autoplay.
-- [ ] **Sin regresiones móviles:** header sin `...` en `360px` y `390px`, caption elevado sobre el HUD y estrellas/transiciones fluidas.
+- [ ] `node scripts/verify-public-assets.mjs` valida las **22 fotos** (`full/` y `thumbs/`) sin errores.
+- [ ] `npm run build` genera `dist/` limpio listo para GitHub Pages (`/regalo/`).
+- [ ] **Presupuesto de tiempo preservado:** `totalDurationSec` final difiere en `<= 1.0s` respecto a la versión previa de 19 fotos.
+- [ ] **Ritmo sin estancamientos:** ninguna foto supera ~8.2s ni deja pausas incómodas tras terminar de leer su caption.
+- [ ] **Las 3 nuevas fotos (`boda 1`, `boda 2`, `foto extra`):** se ven nítidas, con orientación EXIF correcta, sin recortes de rostro en `360px`/`390px`/desktop y en su lugar cronológico coherente.
+- [ ] **Mensajes recortados:** mantienen tono cálido y emotivo, legibles en 1–2 líneas sin tapar las fotos ni mencionar conteos de fotos.
+- [ ] **Paridad completa:** recorrido 3D, anfiteatro final, Fallback 2D, `EditorialGallery`, `ChapterNav` y `PhotoModal` cubren las 22 fotos sin huecos ni regresiones.

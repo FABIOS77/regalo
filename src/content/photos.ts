@@ -6,43 +6,85 @@ import type { ChapterDefinition, MemoryPhoto } from './types';
  */
 export const chapters: ChapterDefinition[] = [
   {
+    id: 'el-comienzo',
+    shortLabel: 'El comienzo',
+    title: 'Donde empezó todo',
+    epigraph: 'Hace 35 años empezó este camino, y cada paso lo hizo más suyo.',
+  },
+  {
     id: 'celebraciones',
     shortLabel: 'Celebraciones',
     title: 'Celebraciones y momentos compartidos',
-    epigraph: 'Brindis, luz cálida y el placer de sentarse a celebrar.',
+    epigraph: 'Brindis, luz cálida y el placer de celebrar juntos.',
   },
   {
     id: 'horizontes',
     shortLabel: 'Horizontes',
     title: 'Lugares y horizontes',
-    epigraph:
-      'Los lugares cambian, las vistas son distintas y cada salida deja algo que merece quedarse.',
+    epigraph: 'Cada salida y cada paisaje dejan algo que merece quedarse.',
   },
   {
     id: 'color-pausas',
     shortLabel: 'Pequeños momentos',
     title: 'Los pequeños momentos también cuentan',
-    epigraph:
-      'No todos los recuerdos necesitan una gran ocasión. A veces una pausa sencilla termina siendo una de las fotos que más nos gusta conservar.',
+    epigraph: 'A veces una pausa sencilla deja el recuerdo más bonito.',
   },
   {
     id: 'playas-agua',
     shortLabel: 'Junto al agua',
     title: 'Un rato más junto al agua',
-    epigraph:
-      'Entre playas, agua y atardeceres, quedan pequeños instantes que ahora podemos volver a mirar.',
+    epigraph: 'Entre el mar y la tarde, pequeños instantes para volver.',
   },
 ];
 
 /**
  * Manifiesto editable de las fotografías de aniversario (derivados WebP HD sin metadatos).
+ * Orden narrativo: apertura histórica (boda 1991 y puente de camino) seguida por las etapas recientes.
  *
  * Regla de fechas y privacidad:
  * - Ninguna foto recibe fechas inferidas desde nombres de archivo ni fechas de transferencia.
  * - `dateLabel` solo se muestra en pantalla si `dateStatus === 'verified'` o `showDateLabel === true`.
- * - Las notas internas de procedencia se mantienen documentadas en `docs/photo-inventory.md`.
  */
 export const photos: MemoryPhoto[] = [
+  // Escena 2 — El comienzo (3 fotografías históricas)
+  {
+    id: 'foto-20',
+    src: 'images/full/foto-20.webp',
+    thumbnail: 'images/thumbs/foto-20.webp',
+    alt: 'Retrato de boda de dos personas jóvenes de cuerpo entero frente a frente, tomados de la mano entre columnas blancas, ella con vestido blanco y velo y él con traje azul.',
+    caption: 'Hace 35 años comenzó esta historia, tomados de la mano.',
+    category: 'el-comienzo',
+    width: 1200,
+    height: 1599,
+    dateStatus: 'unknown',
+    sortOrder: 1,
+  },
+  {
+    id: 'foto-21',
+    src: 'images/full/foto-21.webp',
+    thumbnail: 'images/thumbs/foto-21.webp',
+    alt: 'Primer plano íntimo de los novios el día de su boda, ella apoyada en su hombro con velo blanco y él con traje y corbatín azul.',
+    caption: 'La misma complicidad y la misma promesa desde el primer día.',
+    category: 'el-comienzo',
+    width: 1599,
+    height: 1200,
+    dateStatus: 'unknown',
+    sortOrder: 2,
+  },
+  {
+    id: 'foto-22',
+    src: 'images/full/foto-22.webp',
+    thumbnail: 'images/thumbs/foto-22.webp',
+    alt: 'Autorretrato de dos personas adultas abrazadas al aire libre en un sendero rodeado de árboles.',
+    caption: 'Pasaron los años, pero el abrazo y el camino siguieron intactos.',
+    category: 'el-comienzo',
+    width: 480,
+    height: 640,
+    dateStatus: 'unknown',
+    sortOrder: 3,
+    lowResolution: true,
+  },
+
   // Escena 3 — Celebraciones y momentos compartidos (5)
   {
     id: 'foto-03',
@@ -54,7 +96,7 @@ export const photos: MemoryPhoto[] = [
     width: 1440,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 1,
+    sortOrder: 4,
   },
   {
     id: 'foto-01',
@@ -66,7 +108,7 @@ export const photos: MemoryPhoto[] = [
     width: 1440,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 2,
+    sortOrder: 5,
   },
   {
     id: 'foto-08',
@@ -78,7 +120,7 @@ export const photos: MemoryPhoto[] = [
     width: 1920,
     height: 1442,
     dateStatus: 'needs-review',
-    sortOrder: 3,
+    sortOrder: 6,
   },
   {
     id: 'foto-14',
@@ -90,7 +132,7 @@ export const photos: MemoryPhoto[] = [
     width: 480,
     height: 360,
     dateStatus: 'unknown',
-    sortOrder: 4,
+    sortOrder: 7,
     lowResolution: true,
   },
   {
@@ -98,12 +140,12 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-19.webp',
     thumbnail: 'images/thumbs/foto-19.webp',
     alt: 'Dos personas adultas dándose un beso frente a una cortina de luces cálidas y flores decorativas grandes junto a una mesa con pastel de celebración.',
-    caption: 'Un beso bajo luces cálidas y flores para celebrar la vida.',
+    caption: 'Un beso bajo luces cálidas y flores para celebrar.',
     category: 'celebraciones',
     width: 1920,
     height: 864,
     dateStatus: 'unknown',
-    sortOrder: 5,
+    sortOrder: 8,
     preserveFullFrame: true,
   },
 
@@ -113,12 +155,12 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-09.webp',
     thumbnail: 'images/thumbs/foto-09.webp',
     alt: 'Dos personas adultas sentadas juntas en un columpio decorativo negro con letras de colores y un gran barco blanco detrás entre palmeras junto al agua.',
-    caption: 'Una pausa juntos en un columpio frente al muelle y el barco.',
+    caption: 'Una pausa juntos en el columpio frente al muelle.',
     category: 'horizontes',
     width: 1920,
     height: 1440,
     dateStatus: 'unknown',
-    sortOrder: 6,
+    sortOrder: 9,
   },
   {
     id: 'foto-04',
@@ -130,7 +172,7 @@ export const photos: MemoryPhoto[] = [
     width: 1920,
     height: 1440,
     dateStatus: 'unknown',
-    sortOrder: 7,
+    sortOrder: 10,
   },
   {
     id: 'foto-02',
@@ -142,7 +184,7 @@ export const photos: MemoryPhoto[] = [
     width: 1440,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 8,
+    sortOrder: 11,
   },
   {
     id: 'foto-06',
@@ -154,19 +196,19 @@ export const photos: MemoryPhoto[] = [
     width: 1920,
     height: 1440,
     dateStatus: 'unknown',
-    sortOrder: 9,
+    sortOrder: 12,
   },
   {
     id: 'foto-15',
     src: 'images/full/foto-15.webp',
     thumbnail: 'images/thumbs/foto-15.webp',
     alt: 'Dos personas adultas abrazadas sobre un muelle soleado con sombrero y gafas de sol, con el reflejo del agua y un gran barco de cruceros detrás bajo un cielo luminoso.',
-    caption: 'Frente al reflejo del agua y el barco listo para zarpar.',
+    caption: 'Frente al agua brillante y el barco listo para zarpar.',
     category: 'horizontes',
     width: 1440,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 10,
+    sortOrder: 13,
   },
 
   // Escena 5 — Los pequeños momentos también cuentan (4)
@@ -180,19 +222,19 @@ export const photos: MemoryPhoto[] = [
     width: 1920,
     height: 1442,
     dateStatus: 'unknown',
-    sortOrder: 11,
+    sortOrder: 14,
   },
   {
     id: 'foto-17',
     src: 'images/full/foto-17.webp',
     thumbnail: 'images/thumbs/foto-17.webp',
     alt: 'Dos personas adultas caminando juntas por una calle peatonal de fachadas amarillas decorada con banderines de colores y guirnaldas de luces.',
-    caption: 'Caminando juntos bajo banderines de colores y paredes amarillas.',
+    caption: 'Caminando juntos bajo banderines y paredes amarillas.',
     category: 'color-pausas',
     width: 1440,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 12,
+    sortOrder: 15,
   },
   {
     id: 'foto-05',
@@ -204,7 +246,7 @@ export const photos: MemoryPhoto[] = [
     width: 1440,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 13,
+    sortOrder: 16,
   },
   {
     id: 'foto-10',
@@ -216,7 +258,7 @@ export const photos: MemoryPhoto[] = [
     width: 1920,
     height: 887,
     dateStatus: 'unknown',
-    sortOrder: 14,
+    sortOrder: 17,
     preserveFullFrame: true,
   },
 
@@ -226,24 +268,24 @@ export const photos: MemoryPhoto[] = [
     src: 'images/full/foto-18.webp',
     thumbnail: 'images/thumbs/foto-18.webp',
     alt: 'Dos personas adultas abrazadas sobre una terraza de ladrillo junto al mar turquesa, con un gran barco blanco detrás bajo un cielo azul despejado.',
-    caption: 'Cielo despejado, agua turquesa y un abrazo frente al mar.',
+    caption: 'Cielo azul, agua turquesa y un abrazo frente al mar.',
     category: 'playas-agua',
     width: 1440,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 15,
+    sortOrder: 18,
   },
   {
     id: 'foto-16',
     src: 'images/full/foto-16.webp',
     thumbnail: 'images/thumbs/foto-16.webp',
     alt: 'Dos personas adultas abrazadas bajo una terraza techada frente a la playa, con sombrillas, bañistas y el mar tranquilo con una embarcación al horizonte.',
-    caption: 'A la sombra frente al mar, con la brisa de la costa.',
+    caption: 'A la sombra frente al mar, disfrutando la brisa.',
     category: 'playas-agua',
     width: 1440,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 16,
+    sortOrder: 19,
   },
   {
     id: 'foto-12',
@@ -255,7 +297,7 @@ export const photos: MemoryPhoto[] = [
     width: 1920,
     height: 887,
     dateStatus: 'unknown',
-    sortOrder: 17,
+    sortOrder: 20,
     preserveFullFrame: true,
   },
   {
@@ -268,7 +310,7 @@ export const photos: MemoryPhoto[] = [
     width: 887,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 18,
+    sortOrder: 21,
     preserveFullFrame: true,
   },
   {
@@ -281,7 +323,7 @@ export const photos: MemoryPhoto[] = [
     width: 1440,
     height: 1920,
     dateStatus: 'unknown',
-    sortOrder: 19,
+    sortOrder: 22,
   },
 ];
 

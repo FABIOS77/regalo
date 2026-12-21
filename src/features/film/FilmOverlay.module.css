@@ -55,7 +55,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
-  animation: fadeRise 620ms var(--ease-silk) both;
+  animation: fadeRise 420ms var(--ease-silk) both;
 }
 
 .eyebrow {
@@ -93,7 +93,7 @@
   background: rgba(11, 14, 20, 0.74);
   backdrop-filter: blur(8px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
-  animation: fadeRise 480ms var(--ease-silk) both;
+  animation: fadeRise 360ms var(--ease-silk) both;
 }
 
 .captionCardWide {

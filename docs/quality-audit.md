@@ -111,3 +111,26 @@
 - **Auditoría visual en vivo en Chrome (`1440×900`, `390×844`, `360×800`):**
   - Verificadas visualmente `foto-19` nueva, las 5 reemplazadas (`foto-09`, `foto-15`, `foto-16`, `foto-17`, `foto-18`), difuminado completo de matrícula en `foto-10`, anfiteatro final de 19 fotos y galería editorial con 19 imágenes.
   - Audio real `/regalo/audio/fondo.mp3` servido con `HTTP 206`, reproducción activada por toque real en `360×800` mostrando `Pausar música` + `Silenciar música` + `Final` junto a `PEQUEÑOS MOMENTOS` con **`29 px` de holgura** (`chapterClipped: false`, `headerCollision: false`, `overflowX: false`) y **`0` errores de consola/red**.
+
+---
+
+## 7. Iteración 3 — 22 Fotografías (Boda 1991 + Puente) y Ritmo Fluido sin Alterar Duración ni Audio (`00-MASTER-PLAN`)
+
+### 7.1 Cambios integrados
+- **Wave 0 (`AGENT-0-NEW-PHOTOS-COPY`):**
+  - Exportadas únicamente `foto-20.webp` (`boda 1.jpeg`, `1200×1599`, `159.6 KB` full / `42.1 KB` thumb), `foto-21.webp` (`boda 2.jpeg`, `1599×1200`, `198.5 KB` full / `48.8 KB` thumb) y `foto-22.webp` (`foto extra.jpeg`, `480×640`, `34.2 KB` full / `26.4 KB` thumb, `withoutEnlargement: true`, `lowResolution: true`), dejando intactas `foto-01..19` y `public/audio/fondo.mp3`.
+  - Añadido capítulo inicial `el-comienzo` («Donde empezó todo») ubicando `foto-20`, `foto-21` y `foto-22` al inicio cronológico del recorrido (eliminando la repetición previa de `foto-03`) y condensados los epígrafes/captions más extensos a 9–11 palabras.
+- **Wave 1 (`AGENT-1-TIMELINE-3D-22` + `AGENT-2-UI-FLOW-GALLERY-22`):**
+  - [filmTimeline.ts](file:///c:/Users/saldi/Documents/regalo/src/features/film/filmTimeline.ts) normalizado mediante distribución proporcional (*water-filling*) a presupuesto fijo `TARGET_TOTAL_DURATION_SEC = 175.2 s`:
+    - **Antes (19 fotos):** `175.2 s` (picos de hasta `15.0 s`).
+    - **Después (22 fotos):** **`175.2 s` exactos** (`Δ = 0.0 s`; apertura `4.0 s`, 22 fotos entre **`6.0 s` y `8.1 s`**, media **`7.05 s`**, cierre `16.0 s`).
+  - [CinematicFilmScene.ts](file:///c:/Users/saldi/Documents/regalo/src/scene/CinematicFilmScene.ts) y [photoLayout.ts](file:///c:/Users/saldi/Documents/regalo/src/utils/photoLayout.ts) adaptados a las 22 fotos (hero dinámico `foto-20`, corredor 3D hasta `z = -84.2`, anfiteatro final `9 + 13` en `z = -92.0`, tope de lado largo `1.92` para baja resolución vertical y horizontal).
+  - [FilmOverlay.tsx](file:///c:/Users/saldi/Documents/regalo/src/features/film/FilmOverlay.tsx) y [FilmOverlay.module.css](file:///c:/Users/saldi/Documents/regalo/src/features/film/FilmOverlay.module.css) con entrada ágil (`360 ms`) y cobertura completa de `El comienzo`.
+
+### 7.2 Validaciones ejecutadas (`MERGE-GATE.md` 100 % en verde)
+- `git status public/audio src/features/audio`: vacío (`0` cambios en `fondo.mp3` ni en lógica de audio).
+- `npm run typecheck`: **PASS** (`0` errores).
+- `node scripts/verify-public-assets.mjs` y `--dist`: **PASS** (`22/22` fotos verificadas, `44` WebP, `0` metadatos, `0` filtraciones; `dist/` = `14.42 MB`).
+- `npm run build`: **PASS**.
+- **QA visual en vivo en Chrome (`1440×900`, `360×800`, `390×844`):**
+  - Verificadas visualmente `boda 1` (`foto-20`), `boda 2` (`foto-21`), `foto extra` (`foto-22`), anfiteatro final de 22 fotos, galería con 22 imágenes y 5 capítulos, y `PhotoModal` (`01 / 22` en `full/`), con `0` errores de consola/red y `0` overflow horizontal.

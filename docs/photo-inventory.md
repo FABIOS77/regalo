@@ -1,24 +1,22 @@
-# Inventario y auditoría de fotografías — Originales HD (19 fotos)
+# Inventario y auditoría de fotografías — Originales HD (22 fotos)
 
 > Documento de curaduría técnica y visual. No contiene volcados crudos de metadatos (GPS/EXIF) ni fechas inferidas desde nombres de archivo.  
 > Los originales permanecen intactos en modo solo lectura dentro de `fotos/fotosOriginal/` (ignorado por Git).  
 > Todos los derivados públicos en `public/images/{full,thumbs}/` se generan con `sharp` eliminando EXIF, GPS, XMP, IPTC e ICC, aplicando auto-rotación EXIF (`rotate()`) y conservando el difuminado de matrícula en `foto-10`.
 
-## 1. Resumen general (Iteración HD — 19 fotos)
+## 1. Resumen general (Iteración 3 — 22 fotos: 19 HD + 3 históricas)
 
 | Métrica | Valor verificado |
 | --- | --- |
-| Total de fotografías | **19** (`foto-01` a `foto-19`) |
-| Origen | `fotos/fotosOriginal/` (`19` archivos `.jpg`, `71.01 MB` en local) |
-| Perfil `full/` | Lado largo máx. `1920 px` (`withoutEnlargement: true`), WebP `quality: 88`, `smartSubsample: true`, `effort: 5` → **`8.11 MB`** |
-| Perfil `thumbs/` | Lado largo máx. `760 px` (`withoutEnlargement: true`), WebP `quality: 82`, `effort: 5` → **`1.18 MB`** |
-| Total `public/images/` | **`9.29 MB`** (`38` archivos WebP sin metadatos) |
-| Mantenidas (ahora en HD) | **13** (`foto-01`–`08`, `foto-10`–`14`) |
-| Reemplazadas | **5** (`foto-09`, `foto-15`, `foto-16`, `foto-17`, `foto-18`) |
-| Nueva fotografía (#19) | **1** (`foto-19` — celebración bajo luces cálidas y flores) |
-| Baja resolución nativa (< 1 MP) | **1** (`foto-14`: `480 × 360`, `22.7 KB` original) |
+| Total de fotografías | **22** (`foto-01` a `foto-22`, orden narrativo con `foto-20`, `foto-21` y `foto-22` abriendo la historia) |
+| Origen | `fotos/fotosOriginal/` (`22` archivos locales intactos) |
+| Perfil `full/` | Lado largo máx. `1920 px` (`withoutEnlargement: true`), WebP `quality: 88`, `smartSubsample: true`, `effort: 5` → **`8.49 MB`** |
+| Perfil `thumbs/` | Lado largo máx. `760 px` (`withoutEnlargement: true`), WebP `quality: 82`, `effort: 5` → **`1.29 MB`** |
+| Total `public/images/` | **`9.78 MB`** (`44` archivos WebP sin metadatos) |
+| Históricas añadidas (Iteración 3) | **3** (`foto-20` boda 1991 cuerpo entero, `foto-21` boda 1991 primer plano, `foto-22` sendero arbolado) |
+| Baja resolución nativa (< 1 MP) | **2** (`foto-14`: `480 × 360`; `foto-22`: `480 × 640`, ambas con `lowResolution: true` y sin reescalado artificial) |
 | Proporciones extremas (`preserveFullFrame`) | **4** (`foto-10` `2.165`, `foto-11` `0.462`, `foto-12` `2.165`, `foto-19` `2.222`) |
-| Metadatos en derivados públicos | **0 / 38** (EXIF, XMP e ICCP verificados en `0` por `verify-public-assets.mjs`) |
+| Metadatos en derivados públicos | **0 / 44** (EXIF, XMP e ICCP verificados en `0` por `verify-public-assets.mjs`) |
 
 ### Nota de fechas y privacidad
 - Los nombres de cámara (`IMG_YYYYMMDD_...` o sellos numéricos) no se muestran ni se asumen como fechas verificadas en la interfaz (`showDateLabel` permanece inactivo).
@@ -49,4 +47,7 @@
 | `foto-16` | `IMG_20250109_125902.jpg` | **Reemplazada** | `playas-agua` | `1440×1920` | `327.5 KB` | `570×760` | `48.5 KB` | Abrazados bajo terraza techada frente a sombrillas, playa y mar tranquilo. |
 | `foto-17` | `IMG_20260104_114355.jpg` | **Reemplazada** | `color-pausas` | `1440×1920` | `768.3 KB` | `570×760` | `106.6 KB` | Caminando juntos por calle peatonal de fachadas amarillas y banderines de colores. |
 | `foto-18` | `IMG_20260107_085920.jpg` | **Reemplazada** | `playas-agua` | `1440×1920` | `760.3 KB` | `570×760` | `96.0 KB` | Abrazados en terraza de ladrillo junto al mar turquesa y barco blanco bajo cielo azul. |
-| `foto-19` | `IMG_20240615_233844.jpg` | **Nueva (#19)** | `celebraciones` | `1920×864` | `311.1 KB` | `760×342` | `46.3 KB` | Beso bajo cortina de luces cálidas y flores decorativas junto a mesa con pastel (`preserveFullFrame: true`). |
+| `foto-19` | `IMG_20240615_233844.jpg` | Nueva (Iter. 2) | `celebraciones` | `1920×864` | `311.1 KB` | `760×342` | `46.3 KB` | Beso bajo cortina de luces cálidas y flores decorativas junto a mesa con pastel (`preserveFullFrame: true`). |
+| `foto-20` | `boda 1.jpeg` | **Nueva (Iter. 3 — inicio #1)** | `el-comienzo` | `1200×1599` | `159.6 KB` | `570×760` | `42.1 KB` | Boda 1991: retrato de cuerpo entero frente a frente, tomados de la mano entre columnas blancas. |
+| `foto-21` | `boda 2.jpeg` | **Nueva (Iter. 3 — inicio #2)** | `el-comienzo` | `1599×1200` | `198.5 KB` | `760×570` | `48.8 KB` | Boda 1991: primer plano íntimo, ella apoyada en su hombro con velo blanco, él con corbatín azul. |
+| `foto-22` | `foto extra.jpeg` | **Nueva (Iter. 3 — puente #3)** | `el-comienzo` | `480×640` | `34.2 KB` | `480×640` | `26.4 KB` | Autorretrato abrazados en sendero arbolado (`lowResolution: true`, `480×640` nativo sin ampliar). |

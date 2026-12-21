@@ -12,7 +12,7 @@ export const anniversaryContent: AnniversaryContent = {
   brandLabel: '35 años',
   fullTitle: '35 años juntos',
   shortTitle: '35 años',
-  heroPhotoId: 'foto-03',
+  heroPhotoId: 'foto-20',
 
   navigation: {
     allLabel: 'Todas',

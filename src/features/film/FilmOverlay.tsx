@@ -41,11 +41,10 @@ export function FilmOverlay({
   }
 
   const isScene1 = scene.order === 1;
-  const isScene2 = scene.order === 2;
   const showEpigraph = Boolean(scene.epigraph && beat && beat.photoId === scene.beats[0]?.photoId);
   const captionText = beat?.numberBridge?.message ?? beat?.subtitleOverride ?? photo?.caption ?? '';
 
-  if (!isScene1 && !isScene2 && !captionText && !showEpigraph && !beat?.numberBridge) {
+  if (!isScene1 && !captionText && !showEpigraph && !beat?.numberBridge) {
     return null;
   }
 
@@ -60,10 +59,6 @@ export function FilmOverlay({
           <div key={scene.id} className={styles.statementBox}>
             <p className={styles.eyebrow}>{storyContent.eyebrow}</p>
             <p className={styles.statement}>{scene.statement}</p>
-          </div>
-        ) : isScene2 ? (
-          <div key={scene.id} className={`${styles.captionCard} ${styles.statementCard}`}>
-            <p className={styles.statementCompact}>{beat?.subtitleOverride ?? scene.statement}</p>
           </div>
         ) : (
           <div

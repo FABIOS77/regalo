@@ -9,13 +9,13 @@ import type { ComputedFilmTimeline, StorySceneDefinition, StorySceneDraft } from
 
 /**
  * Guion cinematográfico editable («Todo lo que no cabe en una foto»).
- * Las duraciones se calculan automáticamente a partir de la longitud de lectura de cada mensaje
- * mediante `buildFilmTimeline` en `src/features/film/filmTimeline.ts` (ritmo pausado de 2.3 palabras/s).
+ * Las 22 fotografías comparten un presupuesto total fijo (`175.2 s`) normalizado por
+ * `buildFilmTimeline` para mantener la sincronía exacta con `public/audio/fondo.mp3`
+ * sin pausas estáticas ni estancamientos.
  *
  * Regla de veracidad:
- * - No se inventan fechas, años, ciudades, nombres ni anécdotas.
- * - La referencia `32 -> 35` en `foto-08` alude únicamente al número visible en el pastel,
- *   nunca a una fecha de captura.
+ * - No se inventan nombres ni anécdotas.
+ * - La referencia `32 -> 35` en `foto-08` alude únicamente al número visible en el pastel.
  */
 const storySceneDrafts: readonly StorySceneDraft[] = [
   {
@@ -24,23 +24,19 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
     label: 'El número que lo celebra todo',
     shortLabel: '35 años',
     statement: 'Mamá y papá, esta historia merece una pausa.',
-    readingDurationSec: 4.8,
+    readingDurationSec: 4.0,
     beats: [],
   },
   {
     id: 'album-cobra-vida',
     order: 2,
-    label: 'El álbum cobra vida',
-    shortLabel: 'El álbum',
-    statement:
-      'No caben treinta y cinco años en estas imágenes, pero cada una guarda un poco de ustedes.',
+    label: 'Donde empezó todo',
+    shortLabel: 'El comienzo',
+    epigraph: 'Todo lo que hoy celebramos empezó en un abrazo.',
     beats: [
-      {
-        photoId: 'foto-03',
-        readingDurationSec: 7.0,
-        subtitleOverride:
-          'No caben treinta y cinco años en estas imágenes, pero cada una guarda un poco de ustedes.',
-      },
+      { photoId: 'foto-20' },
+      { photoId: 'foto-21' },
+      { photoId: 'foto-22' },
     ],
   },
   {
@@ -48,13 +44,12 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
     order: 3,
     label: 'Celebraciones y momentos compartidos',
     shortLabel: 'Celebraciones',
-    epigraph: 'Brindis, luz cálida y el placer de sentarse a celebrar.',
+    epigraph: 'Brindis, luz cálida y el placer de celebrar juntos.',
     beats: [
-      { photoId: 'foto-03', readingDurationSec: 6.2 },
-      { photoId: 'foto-01', readingDurationSec: 5.2 },
+      { photoId: 'foto-03' },
+      { photoId: 'foto-01' },
       {
         photoId: 'foto-08',
-        minDurationSec: 9.0,
         numberBridge: {
           from: '32',
           to: '35',
@@ -70,8 +65,7 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
     order: 4,
     label: 'Lugares y horizontes',
     shortLabel: 'Horizontes',
-    epigraph:
-      'Los lugares cambian, las vistas son distintas y cada salida deja algo que merece quedarse.',
+    epigraph: 'Cada salida y cada paisaje dejan algo que merece quedarse.',
     beats: [
       { photoId: 'foto-09' },
       { photoId: 'foto-04' },
@@ -85,8 +79,7 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
     order: 5,
     label: 'Los pequeños momentos también cuentan',
     shortLabel: 'Pequeños momentos',
-    epigraph:
-      'No todos los recuerdos necesitan una gran ocasión. A veces una pausa sencilla termina siendo una de las fotos que más nos gusta conservar.',
+    epigraph: 'A veces una pausa sencilla deja el recuerdo más bonito.',
     beats: [
       { photoId: 'foto-07' },
       { photoId: 'foto-17' },
@@ -99,8 +92,7 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
     order: 6,
     label: 'Un rato más junto al agua',
     shortLabel: 'Junto al agua',
-    epigraph:
-      'Entre playas, agua y atardeceres, quedan pequeños instantes que ahora podemos volver a mirar.',
+    epigraph: 'Entre el mar y la tarde, pequeños instantes para volver.',
     beats: [
       { photoId: 'foto-18' },
       { photoId: 'foto-16' },
@@ -116,7 +108,7 @@ const storySceneDrafts: readonly StorySceneDraft[] = [
     shortLabel: '35 años juntos',
     statement:
       'Todo lo que no cabe en una foto sigue vivo en la forma en que caminan juntos.',
-    minDurationSec: 17.0,
+    readingDurationSec: 16.0,
     beats: [],
   },
 ];

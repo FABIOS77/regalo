@@ -9,11 +9,11 @@ import type {
   TimelineStop,
 } from '../../content/types';
 
-export const READING_SPEED_WPS = 2.3;
-export const VISUAL_BREATH_SEC = 2.6;
-export const DEFAULT_MIN_BEAT_SEC = 6.0;
-export const DEFAULT_MAX_BEAT_SEC = 14.0;
-export const EXTENDED_MAX_BEAT_SEC = 15.0;
+export const TARGET_TOTAL_DURATION_SEC = 175.2;
+export const READING_SPEED_WPS = 2.6;
+export const VISUAL_BREATH_SEC = 2.4;
+export const DEFAULT_MIN_BEAT_SEC = 5.0;
+export const DEFAULT_MAX_BEAT_SEC = 8.1;
 
 export interface ReadingDurationOptions {
   wps?: number;
@@ -41,8 +41,8 @@ export function countWords(text: string): number {
 }
 
 /**
- * Computes an unhurried reading + viewing duration for a photo beat or title card.
- * Contract formula: clamp(2.6 + wordCount / 2.3, 6.0, 14.0) seconds (up to 15s for combined epigraphs).
+ * Computes a fluid reading + viewing duration for a photo beat or title card,
+ * avoiding sluggish static pauses while preserving comfortable reading speed.
  */
 export function estimateReadingDuration(
   text: string,
@@ -58,23 +58,101 @@ export function estimateReadingDuration(
 }
 
 /**
- * Computes cumulative dynamic timestamps across all scenes and photo beats so
- * Three.js, 2D fallback, FilmOverlay, and FilmHud share one single source of truth.
+ * Water-filling proportional normalization so all photo beats sum cleanly to `targetBudgetSec`
+ * while every individual photo strictly respects `[minSec, maxSec]` (zero stalled photos).
+ */
+function normalizeDurationsToBudget(
+  rawDurations: number[],
+  targetBudgetSec: number,
+  minSec: number,
+  maxSec: number,
+): number[] {
+  const n = rawDurations.length;
+  if (n === 0) return [];
+
+  const values = rawDurations.map((d) => Math.max(minSec, Math.min(maxSec, d)));
+  const locked = new Array<boolean>(n).fill(false);
+
+  for (let pass = 0; pass < 8; pass += 1) {
+    let lockedSum = 0;
+    let freeSum = 0;
+    for (let i = 0; i < n; i += 1) {
+      if (locked[i]) lockedSum += values[i];
+      else freeSum += values[i];
+    }
+    const remainingBudget = targetBudgetSec - lockedSum;
+    if (freeSum <= 0.001) break;
+
+    const scale = remainingBudget / freeSum;
+    let newlyLocked = false;
+    for (let i = 0; i < n; i += 1) {
+      if (locked[i]) continue;
+      const scaled = values[i] * scale;
+      if (scaled <= minSec) {
+        values[i] = minSec;
+        locked[i] = true;
+        newlyLocked = true;
+      } else if (scaled >= maxSec) {
+        values[i] = maxSec;
+        locked[i] = true;
+        newlyLocked = true;
+      } else {
+        values[i] = scaled;
+      }
+    }
+    if (!newlyLocked) break;
+  }
+
+  // Round to tenths and absorb tiny rounding residual on flexible mid-range beats
+  const rounded = values.map(roundTenth);
+  let residualTenths = Math.round((targetBudgetSec - rounded.reduce((a, b) => a + b, 0)) * 10);
+  let guard = 0;
+  while (residualTenths !== 0 && guard < n * 4) {
+    const idx = guard % n;
+    const step = residualTenths > 0 ? 0.1 : -0.1;
+    const candidate = roundTenth(rounded[idx] + step);
+    if (candidate >= minSec && candidate <= maxSec) {
+      rounded[idx] = candidate;
+      residualTenths += residualTenths > 0 ? -1 : 1;
+    }
+    guard += 1;
+  }
+  return rounded;
+}
+
+/**
+ * Computes cumulative dynamic timestamps across all scenes and photo beats (e.g. 22 photos)
+ * normalized to `TARGET_TOTAL_DURATION_SEC` (175.2 s) so audio sync stays locked within ±1.0 s.
  */
 export function buildFilmTimeline(
   drafts: readonly StorySceneDraft[],
   photosById: Record<string, MemoryPhoto>,
 ): ComputedFilmTimeline {
-  let cursor = 0;
-  const scenes: StorySceneDefinition[] = [];
-  const stops: TimelineStop[] = [];
-  const sceneById = {} as Record<StorySceneId, StorySceneDefinition>;
+  // Pass 1: measure bookend (beat-less) scene durations and raw weights for every photo beat
+  const fixedSceneDurations = new Map<StorySceneId, number>();
+  let fixedBookendsSec = 0;
+
+  interface PendingBeat {
+    sceneId: StorySceneId;
+    beatIndex: number;
+    draft: StorySceneDraft['beats'][number];
+    wordCount: number;
+    rawWeight: number;
+  }
+  const pendingBeats: PendingBeat[] = [];
 
   for (const draft of drafts) {
-    const sceneStart = roundTenth(cursor);
-    const beats: StorySceneBeat[] = [];
-
-    if (draft.beats.length > 0) {
+    if (draft.beats.length === 0) {
+      const explicitDuration = draft.readingDurationSec;
+      const minSec = draft.minDurationSec ?? (draft.id === 'la-historia-continua' ? 16.0 : 4.0);
+      const maxSec = draft.id === 'la-historia-continua' ? 18.0 : 8.0;
+      const dur =
+        explicitDuration !== undefined
+          ? roundTenth(Math.max(3.5, explicitDuration))
+          : estimateReadingDuration(draft.statement ?? draft.label, { minSec, maxSec });
+      fixedSceneDurations.set(draft.id, dur);
+      fixedBookendsSec += dur;
+    } else {
       for (let i = 0; i < draft.beats.length; i += 1) {
         const beatDraft = draft.beats[i];
         const photo = photosById[beatDraft.photoId];
@@ -89,26 +167,75 @@ export function buildFilmTimeline(
         const visibleText = [epigraphText, captionText].filter(Boolean).join(' ');
         const wordCount = countWords(visibleText);
 
-        const explicitDuration = beatDraft.readingDurationSec ?? photo?.readingDurationSec;
-        const minSec = Math.max(
-          DEFAULT_MIN_BEAT_SEC,
-          beatDraft.minDurationSec ?? photo?.minDurationSec ?? DEFAULT_MIN_BEAT_SEC,
-        );
-        const maxSec = epigraphText ? EXTENDED_MAX_BEAT_SEC : DEFAULT_MAX_BEAT_SEC;
-        const durationSec =
-          explicitDuration !== undefined
-            ? roundTenth(Math.max(4.2, explicitDuration))
-            : estimateReadingDuration(visibleText, { minSec, maxSec });
+        let rawWeight =
+          beatDraft.readingDurationSec ??
+          photo?.readingDurationSec ??
+          estimateReadingDuration(visibleText, {
+            minSec: DEFAULT_MIN_BEAT_SEC,
+            maxSec: DEFAULT_MAX_BEAT_SEC,
+          });
 
+        // Subtle emotional breathing room for the cake 32->35 bridge & opening wedding reveal
+        if (beatDraft.numberBridge) {
+          rawWeight = Math.min(DEFAULT_MAX_BEAT_SEC, rawWeight + 0.8);
+        } else if (pendingBeats.length === 0) {
+          rawWeight = Math.min(DEFAULT_MAX_BEAT_SEC, rawWeight + 0.4);
+        }
+
+        pendingBeats.push({
+          sceneId: draft.id,
+          beatIndex: i,
+          draft: beatDraft,
+          wordCount,
+          rawWeight,
+        });
+      }
+    }
+  }
+
+  // Pass 2: normalize photo beat durations to hit exact TARGET_TOTAL_DURATION_SEC budget
+  const beatBudgetSec = Math.max(
+    pendingBeats.length * DEFAULT_MIN_BEAT_SEC,
+    roundTenth(TARGET_TOTAL_DURATION_SEC - fixedBookendsSec),
+  );
+  const normalizedBeatDurations = normalizeDurationsToBudget(
+    pendingBeats.map((b) => b.rawWeight),
+    beatBudgetSec,
+    DEFAULT_MIN_BEAT_SEC,
+    DEFAULT_MAX_BEAT_SEC,
+  );
+
+  const beatDurationLookup = new Map<string, { durationSec: number; wordCount: number }>();
+  pendingBeats.forEach((pb, idx) => {
+    beatDurationLookup.set(`${pb.sceneId}:${pb.beatIndex}`, {
+      durationSec: normalizedBeatDurations[idx],
+      wordCount: pb.wordCount,
+    });
+  });
+
+  // Pass 3: assemble cumulative timeline timestamps
+  let cursor = 0;
+  const scenes: StorySceneDefinition[] = [];
+  const stops: TimelineStop[] = [];
+  const sceneById = {} as Record<StorySceneId, StorySceneDefinition>;
+
+  for (const draft of drafts) {
+    const sceneStart = roundTenth(cursor);
+    const beats: StorySceneBeat[] = [];
+
+    if (draft.beats.length > 0) {
+      for (let i = 0; i < draft.beats.length; i += 1) {
+        const beatDraft = draft.beats[i];
+        const computed = beatDurationLookup.get(`${draft.id}:${i}`)!;
         const beatStart = roundTenth(cursor);
-        const beatEnd = roundTenth(beatStart + durationSec);
+        const beatEnd = roundTenth(beatStart + computed.durationSec);
 
         const beat: StorySceneBeat = {
           ...beatDraft,
           startSec: beatStart,
           endSec: beatEnd,
-          durationSec,
-          wordCount,
+          durationSec: computed.durationSec,
+          wordCount: computed.wordCount,
         };
         beats.push(beat);
         stops.push({
@@ -117,21 +244,12 @@ export function buildFilmTimeline(
           photoId: beatDraft.photoId,
           startSec: beatStart,
           endSec: beatEnd,
-          durationSec,
+          durationSec: computed.durationSec,
         });
         cursor = beatEnd;
       }
     } else {
-      const explicitDuration = draft.readingDurationSec;
-      const minSec = draft.minDurationSec ?? (draft.id === 'la-historia-continua' ? 17.0 : 4.8);
-      const maxSec = draft.id === 'la-historia-continua' ? 20.0 : 12.0;
-      const durationSec =
-        explicitDuration !== undefined
-          ? roundTenth(Math.max(3.5, explicitDuration))
-          : estimateReadingDuration(draft.statement ?? draft.label, {
-              minSec,
-              maxSec,
-            });
+      const durationSec = fixedSceneDurations.get(draft.id) ?? 4.0;
       cursor = roundTenth(sceneStart + durationSec);
       stops.push({
         id: draft.id,
@@ -163,9 +281,8 @@ export function buildFilmTimeline(
   const totalDurationSec = roundTenth(cursor);
   const endingScene = sceneById['la-historia-continua'] ?? scenes[scenes.length - 1];
   const endingStartSec = endingScene.startSec;
-  // Hold the final constellation + closing statement comfortably before fading in the letter card
   const letterRevealSec = roundTenth(
-    Math.min(totalDurationSec - 5.0, endingStartSec + Math.max(7.5, endingScene.durationSec * 0.48)),
+    Math.min(totalDurationSec - 5.0, endingStartSec + Math.max(7.0, endingScene.durationSec * 0.45)),
   );
   const completedSec = roundTenth(Math.max(letterRevealSec + 4.5, totalDurationSec - 2.0));
   const sceneMarkersSec = scenes.slice(1).map((scene) => scene.startSec);
@@ -234,7 +351,6 @@ export function findAdjacentBeatStart(
     return nextIdx < stops.length ? stops[nextIdx].startSec : timeline.totalDurationSec;
   }
 
-  // Going backward: step directly to the previous beat/scene stop for responsive single-tap UX
   const prevIdx = Math.max(0, currentIdx - 1);
   return stops[prevIdx].startSec;
 }

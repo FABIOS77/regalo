@@ -1,6 +1,11 @@
 export type PhotoDateStatus = 'verified' | 'approximate' | 'unknown' | 'needs-review';
 
-export type ChapterId = 'celebraciones' | 'horizontes' | 'color-pausas' | 'playas-agua';
+export type ChapterId =
+  | 'el-comienzo'
+  | 'celebraciones'
+  | 'horizontes'
+  | 'color-pausas'
+  | 'playas-agua';
 
 export type ChapterFilter = 'all' | ChapterId;
 

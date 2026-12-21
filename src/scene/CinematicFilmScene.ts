@@ -54,7 +54,6 @@ interface TransitionShimmerResources {
 }
 
 const MAX_FULL_TEXTURE_CACHE = 6;
-const SCENE2_NEARBY_IDS = new Set(['foto-01', 'foto-08', 'foto-14', 'foto-09']);
 const IDLE_BORDER_COLOR = new THREE.Color(0x3a404d);
 const ACTIVE_BORDER_COLOR = new THREE.Color(0xd2b379);
 const BG_OPENING = new THREE.Color(0x080a10);
@@ -187,45 +186,55 @@ function buildPhotoPoses(photos: MemoryPhoto[]): Map<string, FilmCardPose> {
     string,
     { x: number; y: number; z: number; ry: number; rx?: number; rz?: number }
   > = {
-    // Scene 2/3 — Celebraciones (5 photos, warm corridor)
-    'foto-03': { x: 0, y: 0.15, z: -2.0, ry: 0 },
-    'foto-01': { x: 4.4, y: 0.35, z: -5.4, ry: -0.18 },
-    'foto-08': { x: -4.2, y: 0.05, z: -8.8, ry: 0.12 },
-    'foto-14': { x: 3.6, y: 0.25, z: -12.4, ry: -0.1 },
-    'foto-19': { x: -2.2, y: 0.1, z: -16.2, ry: 0.06 },
+    // Scene 2 — El comienzo (3 historical photos: wedding 1991 + woodland bridge)
+    'foto-20': { x: 0, y: 0.15, z: -2.0, ry: 0 },
+    'foto-21': { x: 4.1, y: 0.3, z: -5.8, ry: -0.15 },
+    'foto-22': { x: -3.6, y: 0.15, z: -9.8, ry: 0.12 },
+
+    // Scene 3 — Celebraciones (5 photos, warm corridor)
+    'foto-03': { x: 3.4, y: 0.25, z: -14.2, ry: -0.12 },
+    'foto-01': { x: -3.9, y: 0.35, z: -17.8, ry: 0.14 },
+    'foto-08': { x: 3.8, y: 0.05, z: -21.4, ry: -0.12 },
+    'foto-14': { x: -3.4, y: 0.25, z: -25.0, ry: 0.1 },
+    'foto-19': { x: 1.8, y: 0.1, z: -28.8, ry: -0.05 },
 
     // Scene 4 — Lugares y horizontes (5 photos, wide vista corridor)
-    'foto-09': { x: 3.2, y: 0.55, z: -21.0, ry: -0.14 },
-    'foto-04': { x: -3.8, y: -0.2, z: -24.8, ry: 0.15 },
-    'foto-02': { x: 3.6, y: 0.45, z: -28.6, ry: -0.14 },
-    'foto-06': { x: -3.2, y: 0.75, z: -32.4, ry: 0.14 },
-    'foto-15': { x: 1.6, y: 0.05, z: -36.2, ry: -0.06 },
+    'foto-09': { x: -3.4, y: 0.5, z: -33.4, ry: 0.14 },
+    'foto-04': { x: 3.8, y: -0.2, z: -37.2, ry: -0.15 },
+    'foto-02': { x: -3.6, y: 0.45, z: -41.0, ry: 0.14 },
+    'foto-06': { x: 3.2, y: 0.72, z: -44.8, ry: -0.14 },
+    'foto-15': { x: -1.6, y: 0.05, z: -48.6, ry: 0.06 },
 
     // Scene 5 — Pequeños momentos (4 photos, brighter lateral gallery)
-    'foto-07': { x: -4.4, y: 0.35, z: -40.8, ry: 0.14 },
-    'foto-17': { x: 2.8, y: 0.45, z: -43.6, ry: -0.1 },
-    'foto-05': { x: -3.6, y: 0.2, z: -47.0, ry: 0.13 },
-    'foto-10': { x: 0.4, y: -0.1, z: -51.0, ry: 0.0 },
+    'foto-07': { x: 4.2, y: 0.35, z: -53.2, ry: -0.14 },
+    'foto-17': { x: -2.8, y: 0.42, z: -56.4, ry: 0.1 },
+    'foto-05': { x: 3.6, y: 0.2, z: -59.8, ry: -0.13 },
+    'foto-10': { x: -0.3, y: -0.1, z: -63.8, ry: 0.0 },
 
     // Scene 6 — Junto al agua (5 photos, serene descending water corridor)
-    'foto-18': { x: -3.8, y: 0.25, z: -55.4, ry: 0.1 },
-    'foto-16': { x: 3.4, y: 0.15, z: -59.0, ry: -0.1 },
-    'foto-12': { x: -0.4, y: -0.12, z: -63.0, ry: 0.02 },
-    'foto-11': { x: 3.8, y: 0.15, z: -67.0, ry: -0.08 },
-    'foto-13': { x: 0.0, y: 0.05, z: -71.4, ry: 0.0 },
+    'foto-18': { x: -3.8, y: 0.25, z: -68.2, ry: 0.1 },
+    'foto-16': { x: 3.4, y: 0.15, z: -71.8, ry: -0.1 },
+    'foto-12': { x: -0.4, y: -0.12, z: -75.8, ry: 0.02 },
+    'foto-11': { x: 3.8, y: 0.15, z: -79.8, ry: -0.08 },
+    'foto-13': { x: 0.0, y: 0.05, z: -84.2, ry: 0.0 },
   };
 
   const map = new Map<string, FilmCardPose>();
   const total = photos.length;
-  const innerCount = Math.min(8, Math.max(1, Math.floor(total * 0.44)));
+  const innerCount = Math.min(9, Math.max(1, Math.round(total * 0.41)));
 
   photos.forEach((photo, idx) => {
-    const zc = zoneCoords[photo.id] ?? { x: (idx % 2 === 0 ? -2.8 : 2.8), y: 0.1, z: -2 - idx * 3.8, ry: 0 };
+    const zc = zoneCoords[photo.id] ?? {
+      x: idx % 2 === 0 ? -2.8 : 2.8,
+      y: 0.1,
+      z: -2 - idx * 3.9,
+      ry: 0,
+    };
     const isInner = idx < innerCount;
     const tierIndex = isInner ? idx : idx - innerCount;
     const tierTotal = isInner ? innerCount : Math.max(1, total - innerCount);
     const angle = (tierIndex / tierTotal) * Math.PI * 2 + (isInner ? Math.PI / innerCount : 0);
-    const finaleBaseZ = -80.4 + (isInner ? -0.4 : -2.8) + Math.cos(angle * 2) * 0.45;
+    const finaleBaseZ = -93.4 + (isInner ? -0.4 : -2.8) + Math.cos(angle * 2) * 0.45;
 
     map.set(photo.id, {
       pos: new THREE.Vector3(zc.x, zc.y, zc.z),
@@ -274,7 +283,8 @@ export class CinematicFilmScene {
   private readonly fullTextureCache = new Map<string, THREE.Texture>();
   private readonly fullCacheOrder: string[] = [];
   private readonly inFlightFullLoads = new Set<string>();
-  private readonly protectedTextureIds = new Set<string>(['foto-03']);
+  private readonly protectedTextureIds = new Set<string>();
+  private readonly heroPhotoId: string;
 
   private readonly tmpVecA = new THREE.Vector3();
   private readonly tmpVecB = new THREE.Vector3();
@@ -319,7 +329,7 @@ export class CinematicFilmScene {
     this.onContextLoss = options.onContextLoss;
 
     for (const scene of storyContent.scenes) {
-      if (scene.order >= 3 && scene.order <= 6) {
+      if (scene.order >= 2 && scene.order <= 6) {
         for (const beat of scene.beats) {
           this.focalBeats.push({
             photoId: beat.photoId,
@@ -330,6 +340,8 @@ export class CinematicFilmScene {
         }
       }
     }
+    this.heroPhotoId = this.focalBeats[0]?.photoId ?? this.photos[0]?.id ?? 'foto-20';
+    this.protectedTextureIds.add(this.heroPhotoId);
 
     const width = Math.max(this.container.clientWidth, 320);
     const height = Math.max(this.container.clientHeight, 320);
@@ -358,7 +370,7 @@ export class CinematicFilmScene {
     this.fog = new THREE.FogExp2(BG_OPENING.getHex(), 0.025);
     this.scene.fog = this.fog;
 
-    this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 165);
+    this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 195);
 
     const ambientLight = new THREE.AmbientLight(0xf3e2c5, 0.48);
     const keyLight = new THREE.DirectionalLight(0xeed4a6, 0.92);
@@ -404,7 +416,7 @@ export class CinematicFilmScene {
     this.scene.add(this.sculptureOpening.group);
 
     this.sculptureFinale = createSculpture35(this.isMobile, this.particleTexture);
-    this.sculptureFinale.group.position.set(0, 0.35, -79.0);
+    this.sculptureFinale.group.position.set(0, 0.35, -92.0);
     this.scene.add(this.sculptureFinale.group);
 
     this.buildCards();
@@ -457,7 +469,7 @@ export class CinematicFilmScene {
     };
 
     for (let i = 0; i < count; i += 1) {
-      const z = 14 - rand() * 106;
+      const z = 14 - rand() * 124;
       // Distribute stars broadly across foreground dust and deep backdrop cosmos
       const spreadX = rand() > 0.3 ? 28 : 14;
       const spreadY = rand() > 0.3 ? 16 : 9;
@@ -465,7 +477,7 @@ export class CinematicFilmScene {
       positions[i * 3 + 1] = (rand() - 0.5) * spreadY;
       positions[i * 3 + 2] = z;
 
-      if (z < -53 && z > -74) {
+      if (z < -66 && z > -88) {
         tmp.copy(rand() > 0.42 ? waterStar : ivory);
       } else {
         const pick = rand();
@@ -671,7 +683,7 @@ export class CinematicFilmScene {
   }
 
   private preloadHeroAndThumbs(): void {
-    const heroId = 'foto-03';
+    const heroId = this.heroPhotoId;
     const heroCard = this.cardsById.get(heroId);
 
     const markHeroReady = () => {
@@ -748,7 +760,7 @@ export class CinematicFilmScene {
           return;
         }
         // Drop late-arriving textures if we already reached finale and this card is not hero
-        if (this.currentTimeSec >= endingStart && photoId !== 'foto-03') {
+        if (this.currentTimeSec >= endingStart && photoId !== this.heroPhotoId) {
           tex.dispose();
           onDone?.();
           return;
@@ -847,7 +859,10 @@ export class CinematicFilmScene {
     let verticalOffset = 0;
     let dollyOffset = 0;
 
-    if (sceneId === 'celebraciones') {
+    if (sceneId === 'album-cobra-vida') {
+      dollyOffset = -sweep * 0.14;
+      lateralOffset = sweep * 0.09;
+    } else if (sceneId === 'celebraciones') {
       dollyOffset = -sweep * 0.16;
       lateralOffset = sweep * 0.11;
     } else if (sceneId === 'lugares-horizontes') {
@@ -886,11 +901,11 @@ export class CinematicFilmScene {
   private computeFinaleCardPos(pose: FilmCardPose, aspect: number, out: THREE.Vector3): void {
     const portraitMix = 1 - smoothstep(0.5, 1.05, aspect);
     const rx = pose.finaleIsInner
-      ? THREE.MathUtils.lerp(7.6, 4.9, portraitMix)
-      : THREE.MathUtils.lerp(11.6, 7.6, portraitMix);
+      ? THREE.MathUtils.lerp(7.9, 5.2, portraitMix)
+      : THREE.MathUtils.lerp(12.2, 8.1, portraitMix);
     const ry = pose.finaleIsInner
-      ? THREE.MathUtils.lerp(4.4, 6.2, portraitMix)
-      : THREE.MathUtils.lerp(6.4, 9.6, portraitMix);
+      ? THREE.MathUtils.lerp(4.6, 6.5, portraitMix)
+      : THREE.MathUtils.lerp(6.8, 10.2, portraitMix);
     out.set(Math.cos(pose.finaleAngle) * rx, Math.sin(pose.finaleAngle) * ry, pose.finaleBaseZ);
   }
 
@@ -931,7 +946,7 @@ export class CinematicFilmScene {
 
   private manageLookaheadTextures(t: number): void {
     const endingStart = filmTimeline.endingStartSec;
-    const s3Start = filmTimeline.sceneById['celebraciones'].startSec;
+    const s2Start = filmTimeline.sceneById['album-cobra-vida'].startSec;
     const isFinale = t >= endingStart;
 
     let beatKey: string;
@@ -939,7 +954,7 @@ export class CinematicFilmScene {
 
     if (isFinale) {
       beatKey = 'finale';
-    } else if (t < s3Start) {
+    } else if (t < s2Start) {
       beatKey = 'opening';
     } else {
       activeIdx = this.focalBeats.findIndex((b) => t >= b.startSec && t < b.endSec);
@@ -951,7 +966,7 @@ export class CinematicFilmScene {
     this.lastTextureBeatKey = beatKey;
 
     this.protectedTextureIds.clear();
-    this.protectedTextureIds.add('foto-03');
+    this.protectedTextureIds.add(this.heroPhotoId);
 
     if (isFinale) {
       const lastPhotoId = this.focalBeats[this.focalBeats.length - 1]?.photoId;
@@ -1052,37 +1067,17 @@ export class CinematicFilmScene {
     const isPortrait = aspect < 0.85;
 
     // Precompute Scene 2 arrival target for monotonic forward dolly from Scene 1
-    const heroCard = this.cardsById.get('foto-03')!;
-    this.computeFocalCameraInto(heroCard, 0, 'celebraciones', this.tmpCurrPos, this.tmpCurrLook);
+    const heroCard = this.cardsById.get(this.heroPhotoId) ?? this.cards[0];
+    this.computeFocalCameraInto(heroCard, 0, 'album-cobra-vida', this.tmpCurrPos, this.tmpCurrLook);
     const scene1EndZ = Math.max(4.3, this.tmpCurrPos.z + 0.45);
     const scene1LookY = isPortrait ? -0.32 : 0.14;
 
     if (t < s1.endSec) {
       const baseZ = aspect < 0.6 ? 16.4 : isPortrait ? 14.8 : 11.8;
-      const pushStart = Math.max(2.1, s1.endSec - 1.8);
+      const pushStart = Math.max(1.8, s1.endSec - 1.5);
       const push = easeOutCubic(smoothstep(pushStart, s1.endSec, t));
       this.camera.position.set(0, isPortrait ? -0.15 : 0.25, baseZ - push * (baseZ - scene1EndZ));
       this.camera.lookAt(0, scene1LookY, 3.2);
-    } else if (t < s2.endSec) {
-      activePhotoId = 'foto-03';
-      activeZ = heroCard.pose.pos.z;
-      const p = smoothstep(s2.startSec, s2.endSec, t);
-      this.tmpPrevPos.set(0, isPortrait ? -0.15 : 0.25, scene1EndZ);
-      this.tmpPrevLook.set(0, scene1LookY, 3.2);
-      const blend = easeOutCubic(Math.min(1, p * 1.25));
-      this.camera.position.copy(this.tmpPrevPos).lerp(this.tmpCurrPos, blend);
-      this.tmpLook.copy(this.tmpPrevLook).lerp(this.tmpCurrLook, easeOutCubic(Math.min(1, p * 1.65)));
-      this.camera.lookAt(this.tmpLook);
-
-      // Portal starlight sweep during the agile opening dive into the album
-      const diveWindow = smoothstep(s2.startSec, s2.startSec + Math.min(2.4, s2.durationSec * 0.36), t);
-      if (diveWindow > 0.01 && diveWindow < 0.99) {
-        transitionProgress = diveWindow;
-        transitionIntensity = Math.sin(diveWindow * Math.PI) * 0.9;
-        this.tmpShimmerFrom.set(0, 0.25, 3.2);
-        this.tmpShimmerTo.copy(heroCard.pose.pos);
-        hasShimmerPath = true;
-      }
     } else if (t < s7.startSec) {
       let beatIdx = this.focalBeats.findIndex((b) => t >= b.startSec && t < b.endSec);
       if (beatIdx === -1) beatIdx = this.focalBeats.length - 1;
@@ -1094,36 +1089,59 @@ export class CinematicFilmScene {
       const localP = (t - beat.startSec) / beatDuration;
       this.computeFocalCameraInto(card, localP, beat.sceneId, this.tmpCurrPos, this.tmpCurrLook);
 
-      const transDur = Math.min(1.25, beatDuration * 0.28);
-      if (beatIdx > 0 && t - beat.startSec < transDur) {
-        const prevBeat = this.focalBeats[beatIdx - 1];
-        prevPhotoId = prevBeat.photoId;
-        const prevCard = this.cardsById.get(prevBeat.photoId)!;
-        this.computeFocalCameraInto(prevCard, 1, prevBeat.sceneId, this.tmpPrevPos, this.tmpPrevLook);
-        beatBlend = smoothstep(beat.startSec, beat.startSec + transDur, t);
-        activeZ = THREE.MathUtils.lerp(prevCard.pose.pos.z, card.pose.pos.z, beatBlend);
+      if (beatIdx === 0) {
+        // Smooth opening portal dive from Sculpture 35 directly into the first wedding photograph
+        const diveDur = Math.min(1.65, beatDuration * 0.28);
+        if (t - beat.startSec < diveDur) {
+          const diveP = smoothstep(beat.startSec, beat.startSec + diveDur, t);
+          beatBlend = diveP;
+          this.tmpPrevPos.set(0, isPortrait ? -0.15 : 0.25, scene1EndZ);
+          this.tmpPrevLook.set(0, scene1LookY, 3.2);
+          this.camera.position.copy(this.tmpPrevPos).lerp(this.tmpCurrPos, easeOutCubic(diveP));
+          this.tmpLook.copy(this.tmpPrevLook).lerp(this.tmpCurrLook, easeOutCubic(Math.min(1, diveP * 1.35)));
+          this.camera.lookAt(this.tmpLook);
 
-        this.tmpVecA.copy(this.tmpPrevPos).lerp(this.tmpCurrPos, beatBlend);
-        const isChapterJump = prevBeat.sceneId !== beat.sceneId;
-        if (isChapterJump && !this.reducedMotion) {
-          this.tmpVecA.x += Math.sin(beatBlend * Math.PI) * 1.05;
-          this.tmpVecA.y += Math.sin(beatBlend * Math.PI) * 0.42;
+          transitionProgress = diveP;
+          transitionIntensity = Math.sin(diveP * Math.PI) * 0.9;
+          this.tmpShimmerFrom.set(0, 0.25, 3.2);
+          this.tmpShimmerTo.copy(card.pose.pos);
+          hasShimmerPath = true;
+        } else {
+          this.camera.position.copy(this.tmpCurrPos);
+          this.camera.lookAt(this.tmpCurrLook);
         }
-        this.camera.position.copy(this.tmpVecA);
-        this.tmpLook.copy(this.tmpPrevLook).lerp(this.tmpCurrLook, beatBlend);
-        this.camera.lookAt(this.tmpLook);
-
-        transitionProgress = beatBlend;
-        transitionIntensity = Math.sin(beatBlend * Math.PI) * (isChapterJump ? 1.0 : 0.78);
-        this.tmpShimmerFrom.copy(prevCard.pose.pos);
-        this.tmpShimmerTo.copy(card.pose.pos);
-        hasShimmerPath = true;
       } else {
-        this.camera.position.copy(this.tmpCurrPos);
-        this.camera.lookAt(this.tmpCurrLook);
+        const transDur = Math.min(1.1, beatDuration * 0.24);
+        if (t - beat.startSec < transDur) {
+          const prevBeat = this.focalBeats[beatIdx - 1];
+          prevPhotoId = prevBeat.photoId;
+          const prevCard = this.cardsById.get(prevBeat.photoId)!;
+          this.computeFocalCameraInto(prevCard, 1, prevBeat.sceneId, this.tmpPrevPos, this.tmpPrevLook);
+          beatBlend = smoothstep(beat.startSec, beat.startSec + transDur, t);
+          activeZ = THREE.MathUtils.lerp(prevCard.pose.pos.z, card.pose.pos.z, beatBlend);
+
+          this.tmpVecA.copy(this.tmpPrevPos).lerp(this.tmpCurrPos, beatBlend);
+          const isChapterJump = prevBeat.sceneId !== beat.sceneId;
+          if (isChapterJump && !this.reducedMotion) {
+            this.tmpVecA.x += Math.sin(beatBlend * Math.PI) * 1.05;
+            this.tmpVecA.y += Math.sin(beatBlend * Math.PI) * 0.42;
+          }
+          this.camera.position.copy(this.tmpVecA);
+          this.tmpLook.copy(this.tmpPrevLook).lerp(this.tmpCurrLook, beatBlend);
+          this.camera.lookAt(this.tmpLook);
+
+          transitionProgress = beatBlend;
+          transitionIntensity = Math.sin(beatBlend * Math.PI) * (isChapterJump ? 1.0 : 0.78);
+          this.tmpShimmerFrom.copy(prevCard.pose.pos);
+          this.tmpShimmerTo.copy(card.pose.pos);
+          hasShimmerPath = true;
+        } else {
+          this.camera.position.copy(this.tmpCurrPos);
+          this.camera.lookAt(this.tmpCurrLook);
+        }
       }
     } else {
-      // Scene 7: continuous FOV/aspect-aware pull-back framing all photos around the 35 sculpture
+      // Scene 7: continuous FOV/aspect-aware pull-back framing all 22 photos around the 35 sculpture
       const lastBeatPhotoId = this.focalBeats[this.focalBeats.length - 1]?.photoId ?? 'foto-13';
       const lastCard = this.cardsById.get(lastBeatPhotoId) ?? this.cards[this.cards.length - 1];
       this.computeFocalCameraInto(lastCard, 1, 'junto-al-agua', this.tmpPrevPos, this.tmpPrevLook);
@@ -1132,13 +1150,13 @@ export class CinematicFilmScene {
       const tanV = Math.tan(vFov / 2);
       const tanH = tanV * aspect;
       const portraitMix = 1 - smoothstep(0.5, 1.05, aspect);
-      const halfSpanW = THREE.MathUtils.lerp(13.2, 8.9, portraitMix);
-      const halfSpanH = THREE.MathUtils.lerp(7.8, 11.2, portraitMix);
-      const reqDist = Math.max(halfSpanW / (tanH * 0.9), halfSpanH / (tanV * 0.84), 25.5);
-      const pullZ = -81.0 + reqDist;
+      const halfSpanW = THREE.MathUtils.lerp(13.8, 9.4, portraitMix);
+      const halfSpanH = THREE.MathUtils.lerp(8.2, 11.8, portraitMix);
+      const reqDist = Math.max(halfSpanW / (tanH * 0.9), halfSpanH / (tanV * 0.84), 26.5);
+      const pullZ = -94.0 + reqDist;
 
       this.tmpCurrPos.set(0, 0.55, pullZ);
-      this.tmpCurrLook.set(0, 0.25, -80.0);
+      this.tmpCurrLook.set(0, 0.25, -93.0);
 
       const mix = easeOutCubic(finaleBlend);
       this.tmpVecB.copy(this.tmpPrevPos).lerp(this.tmpCurrPos, mix);
@@ -1154,18 +1172,13 @@ export class CinematicFilmScene {
         transitionProgress = finaleBlend;
         transitionIntensity = Math.sin(finaleBlend * Math.PI) * 0.85;
         this.tmpShimmerFrom.copy(lastCard.pose.pos);
-        this.tmpShimmerTo.set(0, 0.35, -79.0);
+        this.tmpShimmerTo.set(0, 0.35, -92.0);
         hasShimmerPath = true;
       }
     }
 
     // 4. Update all card transforms, smooth highlights, occlusion fade & finale morph
-    const scene2Reveal = smoothstep(
-      s2.startSec + 0.15,
-      s2.startSec + Math.min(3.4, s2.durationSec * 0.48),
-      t,
-    );
-    const scene2To3Blend = smoothstep(s2.endSec - 1.2, s2.endSec + 0.8, t);
+    const openingEntryReveal = smoothstep(s1.endSec, s1.endSec + 1.4, t);
     const letterDim = smoothstep(
       storyContent.letterRevealSec - 1.5,
       storyContent.letterRevealSec + 1.8,
@@ -1200,26 +1213,7 @@ export class CinematicFilmScene {
       let borderWeight = 0;
       let borderOpacity = 0.55;
 
-      if (t < s2.endSec) {
-        if (card.photo.id === 'foto-03') {
-          targetOpacity = smoothstep(s2.startSec, s2.startSec + 1.6, t);
-          targetScale = 1.0 + smoothstep(s2.startSec + 1.8, s2.endSec - 0.15, t) * 0.035;
-          tint = 1.0;
-          borderWeight = 1.0;
-          borderOpacity = 0.96;
-          activeCardEntry = card;
-          activeCardOpacity = targetOpacity;
-        } else {
-          const isNearby = SCENE2_NEARBY_IDS.has(card.photo.id);
-          const baseOp = isNearby ? scene2Reveal * 0.58 : scene2Reveal * 0.28;
-          const baseTint = isNearby ? 0.68 : 0.48;
-          const baseScale = isNearby ? 0.94 : 0.89;
-          targetOpacity = THREE.MathUtils.lerp(baseOp, 0.58, scene2To3Blend);
-          tint = THREE.MathUtils.lerp(baseTint, 0.64, scene2To3Blend);
-          targetScale = THREE.MathUtils.lerp(baseScale, 0.94, scene2To3Blend);
-          borderOpacity = 0.48;
-        }
-      } else if (t < s7.startSec) {
+      if (t < s7.startSec) {
         let heroWeight = 0;
         if (card.photo.id === activePhotoId) {
           heroWeight = beatBlend;
@@ -1231,10 +1225,10 @@ export class CinematicFilmScene {
 
         const heroScale = card.photo.lowResolution ? 1.0 : 1.035;
         targetScale = THREE.MathUtils.lerp(0.94, heroScale, heroWeight);
-        targetOpacity = THREE.MathUtils.lerp(0.56, 1.0, heroWeight);
+        targetOpacity = THREE.MathUtils.lerp(0.56, 1.0, heroWeight) * openingEntryReveal;
         tint = THREE.MathUtils.lerp(0.62, 1.0, heroWeight);
         borderWeight = heroWeight;
-        borderOpacity = THREE.MathUtils.lerp(0.46, 0.98, heroWeight);
+        borderOpacity = THREE.MathUtils.lerp(0.46, 0.98, heroWeight) * openingEntryReveal;
 
         // Smoothly fade out already-passed cards sitting between camera and active photo
         if (heroWeight < 0.02) {
@@ -1254,7 +1248,7 @@ export class CinematicFilmScene {
         const endTint = THREE.MathUtils.lerp(0.92, 0.6, letterDim);
         const endBorderOpacity = THREE.MathUtils.lerp(0.78, 0.34, letterDim);
 
-        targetScale = THREE.MathUtils.lerp(startScale, 0.82, finaleBlend);
+        targetScale = THREE.MathUtils.lerp(startScale, 0.76, finaleBlend);
         targetOpacity = THREE.MathUtils.lerp(startOpacity, endOpacity, finaleBlend);
         tint = THREE.MathUtils.lerp(startTint, endTint, finaleBlend);
         borderWeight = THREE.MathUtils.lerp(startBorderWeight, 1.0, finaleBlend);

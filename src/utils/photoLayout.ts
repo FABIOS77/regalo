@@ -14,8 +14,13 @@ export function computeFrameDimensions(photo: MemoryPhoto): FrameDimensions {
   const aspect = photo.width / photo.height;
 
   if (photo.lowResolution) {
-    const width = 1.92;
-    return { width, height: width / aspect };
+    // Cap long edge cleanly for both landscape (foto-14) and portrait (foto-22) low-res originals
+    if (aspect >= 1) {
+      const width = 1.92;
+      return { width, height: width / aspect };
+    }
+    const height = 1.92;
+    return { width: height * aspect, height };
   }
 
   if (aspect >= 1.8) {
