@@ -3,7 +3,7 @@ import { ErrorBoundary } from '../components/ErrorBoundary';
 import { TopBar } from '../components/TopBar';
 import { anniversaryContent } from '../content/anniversary';
 import { chapters, orderedPhotos, photosById } from '../content/photos';
-import { getBeatAtTime, storyContent } from '../content/story';
+import { getAdjacentBeatStart, getBeatAtTime, storyContent } from '../content/story';
 import type {
   AppMode,
   ChapterFilter,
@@ -291,6 +291,16 @@ export function App() {
     });
   }, []);
 
+  const handlePrevBeat = useCallback(() => {
+    const curr = controllerRef.current?.getTime() ?? 0;
+    handleSeek(getAdjacentBeatStart(curr, -1));
+  }, [handleSeek]);
+
+  const handleNextBeat = useCallback(() => {
+    const curr = controllerRef.current?.getTime() ?? 0;
+    handleSeek(getAdjacentBeatStart(curr, 1));
+  }, [handleSeek]);
+
   const handleReplay = useCallback(() => {
     setModalOpen(false);
     setAppMode('film');
@@ -357,22 +367,15 @@ export function App() {
         }
       } else if (e.key === 'ArrowRight' && filmStateRef.current !== 'completed') {
         e.preventDefault();
-        const curr = controllerRef.current?.getTime() ?? 0;
-        const nextScene = storyContent.scenes.find((s) => s.startSec > curr + 0.5);
-        handleSeek(nextScene ? nextScene.startSec : storyContent.totalDurationSec);
+        handleNextBeat();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        const curr = controllerRef.current?.getTime() ?? 0;
-        let targetSec = 0;
-        for (const s of storyContent.scenes) {
-          if (s.startSec < curr - 1.0) targetSec = s.startSec;
-        }
-        handleSeek(targetSec);
+        handlePrevBeat();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [appMode, handleSeek, handleTogglePlay, modalOpen]);
+  }, [appMode, handleNextBeat, handlePrevBeat, handleTogglePlay, modalOpen]);
 
   const activeFilmPhoto = timelineSnap.beat ? photosById[timelineSnap.beat.photoId] ?? null : null;
 
@@ -491,6 +494,8 @@ export function App() {
                 onTogglePlay={handleTogglePlay}
                 onSkipToEnding={handleSkipToEnding}
                 onSeek={handleSeek}
+                onPrevBeat={handlePrevBeat}
+                onNextBeat={handleNextBeat}
               />
 
               <main id="main-content" tabIndex={-1}>
@@ -509,7 +514,9 @@ export function App() {
                   is3DMode={use3D}
                 />
 
-                {(filmState === 'ending' || filmState === 'completed') && (
+                {(filmState === 'ending' ||
+                  filmState === 'completed' ||
+                  timelineSnap.scene.id === 'la-historia-continua') && (
                   <FinaleLetter
                     photos={orderedPhotos}
                     showMosaic={!use3D && timelineSnap.showLetterCard}
@@ -523,7 +530,12 @@ export function App() {
             </>
           ) : (
             <>
-              <TopBar audio={audio} onBackToFilm={handleBackToFilm} />
+              <TopBar
+                audio={audio}
+                onBackToFilm={handleBackToFilm}
+                shortTitle={anniversaryContent.shortTitle}
+                fullTitle={anniversaryContent.fullTitle}
+              />
               <main id="main-content" tabIndex={-1}>
                 <h1 ref={exploreHeadingRef} tabIndex={-1} className="sr-only">
                   {storyContent.filmTitle} — Galería

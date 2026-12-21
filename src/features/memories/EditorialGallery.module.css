@@ -4,7 +4,7 @@
   width: 100%;
   max-width: var(--max-content);
   margin: 0 auto;
-  padding: 0 var(--gutter) 5rem;
+  padding: 0 var(--gutter) calc(var(--safe-bottom) + 4.5rem);
 }
 
 .fallbackNotice {

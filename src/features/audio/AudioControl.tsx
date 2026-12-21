@@ -9,12 +9,19 @@ interface AudioControlProps {
 
 /**
  * Compact audio control for both the film HUD and the secondary gallery.
- * Hidden automatically when no local audio file is present (zero 404 errors).
+ * Renders an accessible icon-only control below 640px to keep narrow mobile headers clutter-free,
+ * and hides automatically when no local audio file is present (zero 404 errors).
  */
 export function AudioControl({ audio }: AudioControlProps) {
   if (!audio.configured) return null;
 
   const showEnablePrompt = audio.autoplayBlocked && !audio.isPlaying;
+  const playToggleLabel = audio.isPlaying
+    ? 'Pausar música'
+    : storyContent.hud.enableMusicLabel;
+  const muteToggleLabel = audio.isMuted
+    ? storyContent.hud.unmuteLabel
+    : storyContent.hud.muteLabel;
 
   return (
     <>
@@ -25,14 +32,17 @@ export function AudioControl({ audio }: AudioControlProps) {
             className={`${styles.iconButton} ${audio.isPlaying ? styles.active : ''}`}
             onClick={() => void audio.togglePlay()}
             aria-pressed={audio.isPlaying}
-            aria-label={audio.isPlaying ? 'Pausar música' : storyContent.hud.enableMusicLabel}
+            aria-label={playToggleLabel}
+            title={playToggleLabel}
           >
             {audio.isPlaying ? (
               <Pause size={16} aria-hidden="true" />
             ) : (
               <Play size={16} aria-hidden="true" />
             )}
-            {showEnablePrompt && <span className={styles.label}>{storyContent.hud.enableMusicLabel}</span>}
+            {showEnablePrompt && (
+              <span className={styles.label}>{storyContent.hud.enableMusicLabel}</span>
+            )}
           </button>
 
           {audio.isPlaying && (
@@ -41,7 +51,8 @@ export function AudioControl({ audio }: AudioControlProps) {
               className={styles.iconButton}
               onClick={audio.toggleMute}
               aria-pressed={audio.isMuted}
-              aria-label={audio.isMuted ? storyContent.hud.unmuteLabel : storyContent.hud.muteLabel}
+              aria-label={muteToggleLabel}
+              title={muteToggleLabel}
             >
               {audio.isMuted ? (
                 <VolumeX size={16} aria-hidden="true" />

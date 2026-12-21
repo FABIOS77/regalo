@@ -15,7 +15,8 @@
   position: relative;
   width: 100%;
   max-width: 78rem;
-  max-height: 92svh;
+  max-height: 92vh;
+  max-height: 92dvh;
   display: grid;
   grid-template-columns: 1fr;
   border-radius: var(--radius-card);
@@ -31,7 +32,8 @@
   align-items: center;
   justify-content: center;
   min-height: 0;
-  max-height: 62svh;
+  max-height: 60vh;
+  max-height: 60dvh;
   padding: clamp(0.75rem, 2.5vw, 1.75rem);
   background: var(--bg-void);
 }
@@ -56,7 +58,8 @@
 .image {
   display: block;
   max-width: 100%;
-  max-height: calc(62svh - 2rem);
+  max-height: calc(60vh - 2rem);
+  max-height: calc(60dvh - 2rem);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -78,8 +81,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.15rem;
+  gap: 1.05rem;
   padding: clamp(0.95rem, 2.8vw, 1.8rem);
+  padding-bottom: max(clamp(0.95rem, 2.8vw, 1.8rem), env(safe-area-inset-bottom));
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   overflow-y: auto;
@@ -196,16 +200,19 @@
 @media (min-width: 960px) {
   .dialog {
     grid-template-columns: minmax(0, 1fr) 20rem;
-    max-height: 88svh;
+    max-height: 88vh;
+    max-height: 88dvh;
   }
 
   .stage {
-    max-height: 88svh;
+    max-height: 88vh;
+    max-height: 88dvh;
     min-height: 28rem;
   }
 
   .image {
-    max-height: calc(88svh - 3.5rem);
+    max-height: calc(88vh - 3.5rem);
+    max-height: calc(88dvh - 3.5rem);
   }
 
   .sidebar {
@@ -221,16 +228,19 @@
 
   .dialog {
     grid-template-columns: minmax(0, 1fr) 16.5rem;
-    max-height: 92svh;
+    max-height: 92vh;
+    max-height: 92dvh;
   }
 
   .stage {
-    max-height: 92svh;
+    max-height: 92vh;
+    max-height: 92dvh;
     padding: 0.65rem;
   }
 
   .image {
-    max-height: calc(92svh - 1.5rem);
+    max-height: calc(92vh - 1.5rem);
+    max-height: calc(92dvh - 1.5rem);
   }
 
   .sidebar {

@@ -101,16 +101,17 @@ async function main() {
       privacyNote = ' [license-plate blurred]';
     }
 
-    // Full display derivative: max 1440px on long edge, no upscaling, no metadata
+    // Full display derivative: max 1920px on long edge, high perceptual sharpness, no upscaling, no metadata
+    // Note: run ONLY from true high-res originals inside fotos/, never re-encode existing public WebP files.
     const fullInfo = await sharp(workingBuffer)
-      .resize({ width: 1440, height: 1440, fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 84, effort: 5 })
+      .resize({ width: 1920, height: 1920, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 88, smartSubsample: true, effort: 5 })
       .toFile(fullPath);
 
-    // Thumbnail derivative: max 480px on long edge, no upscaling, no metadata
+    // Thumbnail derivative: max 720px on long edge for crisp retina gallery cards, no upscaling, no metadata
     const thumbInfo = await sharp(workingBuffer)
-      .resize({ width: 480, height: 480, fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: 80, effort: 5 })
+      .resize({ width: 720, height: 720, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 82, effort: 5 })
       .toFile(thumbPath);
 
     totalFullBytes += fullInfo.size;

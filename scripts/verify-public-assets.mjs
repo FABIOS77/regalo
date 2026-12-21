@@ -19,6 +19,9 @@ const FORBIDDEN_NAME_PATTERNS = [
 const FORBIDDEN_IMAGE_EXT_RE = /\.(jpe?g|png|heic|heif|tiff?|bmp|raw|dng)$/i;
 const TEXT_SCAN_EXT_RE = /\.(html|js|mjs|css|json|md|svg|txt)$/i;
 const ALLOWED_AUDIO_EXT_RE = /\.(mp3|m4a|ogg|wav|webm)$/i;
+// Soft warning caps tuned to allow crisp 1920px q88 full WebPs (~450-750 KB) without failing CI
+const MAX_FULL_WARN_BYTES = 950 * 1024;
+const MAX_THUMB_WARN_BYTES = 280 * 1024;
 
 function walkFiles(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -134,6 +137,23 @@ if (!fs.existsSync(TARGET_DIR)) {
 
     if (fullFiles.length !== 18 || thumbFiles.length !== 18) {
       warnings.push(`Expected 18 full + 18 thumb derivatives in ${TARGET_LABEL}/images, found ${fullFiles.length} full + ${thumbFiles.length} thumbs.`);
+    }
+
+    for (const fullFile of fullFiles) {
+      const size = fs.statSync(fullFile).size;
+      if (size > MAX_FULL_WARN_BYTES) {
+        warnings.push(
+          `Large full derivative (${(size / 1024).toFixed(0)} KB > ${(MAX_FULL_WARN_BYTES / 1024).toFixed(0)} KB): ${path.relative(TARGET_DIR, fullFile).replace(/\\/g, '/')}`,
+        );
+      }
+    }
+    for (const thumbFile of thumbFiles) {
+      const size = fs.statSync(thumbFile).size;
+      if (size > MAX_THUMB_WARN_BYTES) {
+        warnings.push(
+          `Large thumbnail derivative (${(size / 1024).toFixed(0)} KB > ${(MAX_THUMB_WARN_BYTES / 1024).toFixed(0)} KB): ${path.relative(TARGET_DIR, thumbFile).replace(/\\/g, '/')}`,
+        );
+      }
     }
   }
 }

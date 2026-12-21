@@ -7,8 +7,15 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 5.5rem var(--gutter) calc(env(safe-area-inset-bottom) + 2.3rem);
+  padding:
+    calc(var(--topbar-height) + var(--safe-top))
+    var(--gutter)
+    calc(var(--hud-height) + var(--safe-bottom) + 22px);
   text-align: center;
+}
+
+.overlayOpening {
+  padding-bottom: calc(var(--hud-height) + var(--safe-bottom) + 34px);
 }
 
 .scrim {
@@ -16,23 +23,26 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 36svh;
+  height: 36vh;
+  height: 36dvh;
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(
     0deg,
-    rgba(8, 10, 16, 0.9) 0%,
-    rgba(8, 10, 16, 0.56) 52%,
+    rgba(8, 10, 16, 0.92) 0%,
+    rgba(8, 10, 16, 0.52) 56%,
     rgba(8, 10, 16, 0) 100%
   );
 }
 
+.liveRegion {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .loadingChip {
-  position: fixed;
-  left: 50%;
-  bottom: calc(env(safe-area-inset-bottom) + 2.6rem);
-  transform: translateX(-50%);
-  margin: 0;
+  margin: 0 0 0.5rem;
   font-size: var(--text-counter);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -40,12 +50,12 @@
 }
 
 .statementBox {
-  max-width: 42rem;
+  max-width: min(92vw, 38rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
-  animation: fadeRise 650ms var(--ease-silk) both;
+  gap: 0.6rem;
+  animation: fadeRise 620ms var(--ease-silk) both;
 }
 
 .eyebrow {
@@ -55,40 +65,68 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent-champagne);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
 }
 
 .statement {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.38rem, 3vw, 2.25rem);
+  font-size: clamp(1.42rem, 3.2vw, 2.25rem);
   font-weight: 500;
   font-variant-numeric: lining-nums proportional-nums;
   line-height: 1.24;
   color: var(--text-ivory);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
   text-wrap: balance;
 }
 
-.captionBox {
-  max-width: 38rem;
+.captionCard {
+  width: fit-content;
+  max-width: min(92vw, 44ch);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.42rem;
+  padding: 0.78rem 1.15rem;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  background: rgba(11, 14, 20, 0.74);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
   animation: fadeRise 480ms var(--ease-silk) both;
+}
+
+.captionCardWide {
+  max-width: min(92vw, 48ch);
+}
+
+.statementCard {
+  max-width: min(92vw, 46ch);
+  padding: 0.85rem 1.25rem;
+}
+
+.statementCompact {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 2.5vw, 1.56rem);
+  font-weight: 500;
+  font-variant-numeric: lining-nums proportional-nums;
+  line-height: 1.32;
+  color: var(--text-ivory);
+  text-wrap: balance;
 }
 
 .numberBridge {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.25rem 0.85rem;
+  padding: 0.24rem 0.82rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-gold);
-  background: rgba(11, 14, 20, 0.86);
+  background: rgba(11, 14, 20, 0.88);
   font-family: var(--font-display);
   font-variant-numeric: lining-nums proportional-nums;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 500;
   line-height: 1;
 }
@@ -107,42 +145,83 @@
   color: var(--accent-champagne);
 }
 
-.caption {
-  margin: 0;
-  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--text-ivory);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
-}
-
 .epigraph {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.8vw, 1.32rem);
+  font-size: clamp(1.02rem, 2vw, 1.26rem);
   font-style: italic;
-  line-height: 1.35;
+  line-height: 1.36;
   color: var(--accent-champagne);
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.8);
+  text-wrap: balance;
+}
+
+.caption {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.45vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--text-ivory);
+  text-wrap: pretty;
 }
 
 .reducedBadge {
-  margin: 0.25rem 0 0;
+  margin: 0.45rem 0 0;
   font-size: 0.78rem;
   color: var(--text-secondary);
 }
 
+@media (max-width: 639px) and (orientation: portrait) {
+  .overlay {
+    /* Places the caption card squarely inside the 62%-82% safe band right under the photo */
+    padding-bottom: calc(var(--hud-height) + var(--safe-bottom) + clamp(42px, 8dvh, 74px));
+  }
+
+  .overlayOpening {
+    padding-bottom: calc(var(--hud-height) + var(--safe-bottom) + clamp(48px, 9.5dvh, 84px));
+  }
+
+  .captionCard {
+    padding: 0.7rem 1rem;
+    gap: 0.35rem;
+  }
+
+  .epigraph {
+    font-size: 0.98rem;
+    line-height: 1.32;
+  }
+
+  .caption {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+}
+
 @media (max-height: 520px) and (orientation: landscape) {
   .overlay {
-    padding-bottom: calc(env(safe-area-inset-bottom) + 1.5rem);
+    padding-bottom: calc(var(--hud-height) + var(--safe-bottom) + 8px);
   }
 
   .scrim {
-    height: 30svh;
+    height: 30vh;
+    height: 30dvh;
+  }
+
+  .captionCard {
+    padding: 0.48rem 0.95rem;
+    max-width: min(86vw, 54ch);
   }
 
   .statement {
-    font-size: 1.28rem;
+    font-size: 1.24rem;
+  }
+
+  .epigraph {
+    font-size: 0.95rem;
+  }
+
+  .caption {
+    font-size: 0.88rem;
+    line-height: 1.36;
   }
 }
 
@@ -159,7 +238,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .statementBox,
-  .captionBox {
+  .captionCard {
     animation-duration: 180ms !important;
     animation-name: simpleFade !important;
   }

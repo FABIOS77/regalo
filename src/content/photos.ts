@@ -32,7 +32,7 @@ export const chapters: ChapterDefinition[] = [
 ];
 
 /**
- * Manifiesto editable de las 18 fotografías (derivados WebP optimizados sin metadatos).
+ * Manifiesto editable de las fotografías de aniversario (derivados WebP optimizados sin metadatos).
  *
  * Regla de fechas y privacidad:
  * - Ninguna foto recibe fechas de transferencia de WhatsApp ni años 2023/2025 no verificados.

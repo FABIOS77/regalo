@@ -17,8 +17,8 @@ interface FilmOverlayProps {
 }
 
 /**
- * Semantic HTML overlay delivering crisp subtitles, the sculptural 35 opening statement,
- * the authentic foto-08 "32 -> 35" visual bridge, and accessible active-photo description in 3D mode.
+ * Semantic HTML overlay delivering elevated, high-contrast captions positioned in the
+ * dedicated caption safe zone directly below the active photograph and well above the HUD.
  */
 export function FilmOverlay({
   filmState,
@@ -28,7 +28,7 @@ export function FilmOverlay({
   reducedMotion,
   is3DMode,
 }: FilmOverlayProps) {
-  if (filmState === 'ending' || filmState === 'completed') {
+  if (filmState === 'ending' || filmState === 'completed' || scene.order === 7) {
     return null;
   }
 
@@ -42,27 +42,34 @@ export function FilmOverlay({
 
   const isScene1 = scene.order === 1;
   const isScene2 = scene.order === 2;
-  const showEpigraph = scene.epigraph && beat && beat.photoId === scene.beats[0]?.photoId;
+  const showEpigraph = Boolean(scene.epigraph && beat && beat.photoId === scene.beats[0]?.photoId);
   const captionText = beat?.numberBridge?.message ?? beat?.subtitleOverride ?? photo?.caption ?? '';
 
+  if (!isScene1 && !isScene2 && !captionText && !showEpigraph && !beat?.numberBridge) {
+    return null;
+  }
+
   return (
-    <div className={styles.overlay}>
+    <div className={`${styles.overlay} ${isScene1 ? styles.overlayOpening : ''}`}>
       <div className={styles.scrim} aria-hidden="true" />
 
       {is3DMode && photo && <p className="sr-only">{photo.alt}</p>}
 
-      <div aria-live="polite" aria-atomic="true">
+      <div className={styles.liveRegion} aria-live="polite" aria-atomic="true">
         {isScene1 ? (
           <div key={scene.id} className={styles.statementBox}>
             <p className={styles.eyebrow}>{storyContent.eyebrow}</p>
             <p className={styles.statement}>{scene.statement}</p>
           </div>
         ) : isScene2 ? (
-          <div key={scene.id} className={styles.statementBox}>
-            <p className={styles.statement}>{beat?.subtitleOverride ?? scene.statement}</p>
+          <div key={scene.id} className={`${styles.captionCard} ${styles.statementCard}`}>
+            <p className={styles.statementCompact}>{beat?.subtitleOverride ?? scene.statement}</p>
           </div>
         ) : (
-          <div key={`${scene.id}-${beat?.photoId ?? 'none'}`} className={styles.captionBox}>
+          <div
+            key={`${scene.id}-${beat?.photoId ?? 'none'}`}
+            className={`${styles.captionCard} ${showEpigraph ? styles.captionCardWide : ''}`}
+          >
             {beat?.numberBridge && (
               <div className={styles.numberBridge} aria-hidden="true">
                 <span className={styles.bridgeFrom}>{beat.numberBridge.from}</span>

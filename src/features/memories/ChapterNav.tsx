@@ -14,8 +14,8 @@ interface ChapterNavProps {
 
 export function ChapterNav({
   chapters,
-  countsByChapter,
-  totalCount,
+  countsByChapter: _countsByChapter,
+  totalCount: _totalCount,
   activeChapter,
   onSelectChapter,
   onOpenFinale,
@@ -23,7 +23,7 @@ export function ChapterNav({
   return (
     <nav className={styles.nav} aria-label="Capítulos de recuerdos">
       <ul className={styles.list}>
-        <li>
+        <li className={styles.item}>
           <button
             type="button"
             className={`${styles.pill} ${activeChapter === 'all' ? styles.pillActive : ''}`}
@@ -31,14 +31,13 @@ export function ChapterNav({
             aria-pressed={activeChapter === 'all'}
           >
             <span>{anniversaryContent.navigation.allLabel}</span>
-            <span className={styles.count}>{totalCount}</span>
           </button>
         </li>
 
         {chapters.map((chapter) => {
           const active = activeChapter === chapter.id;
           return (
-            <li key={chapter.id}>
+            <li key={chapter.id} className={styles.item}>
               <button
                 type="button"
                 className={`${styles.pill} ${active ? styles.pillActive : ''}`}
@@ -46,13 +45,12 @@ export function ChapterNav({
                 aria-pressed={active}
               >
                 <span>{chapter.shortLabel}</span>
-                <span className={styles.count}>{countsByChapter[chapter.id] ?? 0}</span>
               </button>
             </li>
           );
         })}
 
-        <li>
+        <li className={styles.item}>
           <button
             type="button"
             className={`${styles.pill} ${styles.finalePill}`}

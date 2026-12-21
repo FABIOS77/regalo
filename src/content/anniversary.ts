@@ -10,12 +10,15 @@ import type { AnniversaryContent } from './types';
 export const anniversaryContent: AnniversaryContent = {
   siteTitle: 'Todo lo que no cabe en una foto — 35 años',
   brandLabel: '35 años',
+  fullTitle: '35 años juntos',
+  shortTitle: '35 años',
   heroPhotoId: 'foto-03',
 
   navigation: {
     allLabel: 'Todas',
     finaleTabLabel: 'Carta final',
     backToFilmLabel: 'Volver a la película',
+    backToFilmShortLabel: 'Película',
     skipToContentLabel: 'Saltar al contenido principal',
   },
 

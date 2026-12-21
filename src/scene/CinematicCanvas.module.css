@@ -1,6 +1,8 @@
 .canvasHost {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: var(--z-scene);
   overflow: hidden;
   background-color: var(--bg-void);
@@ -12,8 +14,8 @@
   z-index: var(--z-vignette);
   pointer-events: none;
   background: radial-gradient(
-    ellipse 82% 76% at 50% 48%,
-    rgba(11, 14, 20, 0) 42%,
-    rgba(8, 10, 16, 0.52) 100%
+    ellipse 84% 78% at 50% 44%,
+    rgba(11, 14, 20, 0) 48%,
+    rgba(8, 10, 16, 0.46) 100%
   );
 }

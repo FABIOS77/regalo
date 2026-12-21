@@ -57,3 +57,33 @@
 - **Pruebas interactivas en navegador vivo:** el subagente `browser` falló con error de cuota (`RESOURCE_EXHAUSTED`, código `429`) antes de capturar screenshots en `360`, `390`, `768`, `844×390`, `1280` y `1440 px` o leer logs de consola/red en vivo bajo `vite preview`. Pendiente de ejecutar manualmente o reintentar con otro modelo cuando el usuario lo indique.
 - **Audio en reproducción real:** sin `public/audio/fondo.mp3` no se probó reproducción/pausa/fade en tiempo real.
 - **Repositorio remoto y despliegue:** Git local aún no inicializado y GitHub Pages no configurado ni desplegado (intencionalmente retenido hasta aprobación explícita de Fabio).
+
+---
+
+## 5. Iteración de pulido UI, ritmo, nitidez y atmósfera 3D (`00-MASTER-PLAN` — Wave 0 a Wave 2)
+
+### 5.1 Cambios integrados y verificados
+- **Wave 0 (Contratos, copy y timeline dinámico):**
+  - Eliminadas todas las menciones a «dieciocho fotos» / «18 fotos» en `src/content/story.ts`, `src/content/anniversary.ts`, `src/content/photos.ts` y `ChapterNav.tsx`.
+  - Implementado cálculo dinámico de duración por lectura en `src/features/film/filmTimeline.ts` (`estimateReadingDuration` con `clamp(2.6 + palabras / 2.3, 6.0, 14.0)` y hasta `15.0 s` en inicios de capítulo con epígrafe + caption; duración total `173 s` = `2:53`).
+  - Añadidos `shortLabel` por escena y `shortTitle` / `fullTitle` en `anniversary.ts` para eliminar cortes con `...` en móvil.
+- **Wave 1 (Safe Zones, UI Chrome, Overlay/HUD/2D, Three.js y Galería/Scripts):**
+  - Variables globales de safe zones (`--safe-top`, `--safe-bottom`, `--topbar-height`, `--hud-height`, `100dvh` con fallback `100vh`) en `src/styles/tokens.css` y `src/styles/global.css`.
+  - `TopBar` y `FilmHud` sin truncamiento `...` desde `360px`, con dock inferior ergonómico (`Anterior / Pausar / Siguiente` + scrubber sincronizado a `173 s`, controles táctiles `>= 44px`).
+  - `FilmOverlay` elevado al carril `68%–83%` en móvil retrato con tarjeta translúcida legible y sin caja vacía al pausar en Escena 7; paridad completa en `FallbackFilm2D` con imágenes `full/` y estrellas CSS respetando `prefers-reduced-motion`.
+  - `CinematicFilmScene`: `dpr = Math.min(devicePixelRatio, 2)` en móvil y escritorio, `SRGBColorSpace`, `anisotropy <= 8`, `LinearMipmapLinearFilter` + `LinearFilter`, ventana deslizante `full/` `[idx - 1 .. idx + 2]` (incluyendo `foto-14`), encuadre portrait safe-zone (`12%–60%`), campo estelar cálido en shader GPU (`320` estrellas móvil / `640` escritorio), halo cálido detrás del marco activo y estela estelar en transiciones entre fotografías, con `dispose()` completo.
+  - `FinaleLetter`, `ChapterNav` (`scroll-snap`), `EditorialGallery`, `PhotoModal` (`full/`, `dvh`, cierre `44×44px`) y presets mejorados para futuras re-exportaciones en `scripts/process-photos.mjs` (`1920px` q88 `smartSubsample: true` / `720px` q82) y `scripts/verify-public-assets.mjs` (sin re-codificar `.webp` existentes ni alterar `fotos/`).
+
+### 5.2 Validaciones ejecutadas y matriz `MERGE-GATE.md`
+- `npm run typecheck` (`tsc -b --noEmit`): **PASS** (exit code `0`).
+- `npm run photos:verify`: **PASS** (`36` WebP, `0` metadatos, `0` cadenas filtradas).
+- `npm run build` + `node scripts/verify-public-assets.mjs --dist`: **PASS** (`dist/index.html` con base `/regalo/assets/`, `4.53 MB` total).
+- **Auditoría en vivo en Chrome (`vite preview` bajo `/regalo/`):**
+  - `1440×900` (WebGL): inicio automático (`t: 0 -> 2 s`), pausa/reanudación, Anterior/Siguiente, salto a Escena 7 y carta final, repetición, `0` errores de consola/red.
+  - `360×800` y `390×844` (WebGL, `dpr = 2`): `canvasDprRatio = 2`, `0` overflow horizontal, `0` truncamientos `...` en `FilmHud`/`TopBar`, caption `68%–83%` sin solapar foto ni dock (`92%`), modal en `full/` (`1080px`), estrellas y estela de transición visibles.
+  - `768×1024` y `844×390`: `0` overflow horizontal, sin colisiones de encabezado ni HUD.
+  - `prefers-reduced-motion: reduce` (`390×844`) y sin WebGL (`--disable-webgl --disable-gpu`, `390×844`): fallback 2D con `images/full/`, estrellas estáticas, foto terminando en `50%` y caption iniciando en `70%` (`0` solapamiento), `0` errores de consola/red.
+
+### 5.3 Nota sobre resolución de originales
+- Ningún archivo de `public/images/` ni de `fotos/` fue re-codificado en esta iteración.
+- `foto-14.webp` (`26.6 KB`, `480×360`) proviene de un original WhatsApp ya reducido a `480×360` (`22.6 KB`). Si Fabio consigue versiones originales de cámara (especialmente para `foto-14`, y opcionalmente `foto-06`/`10`/`12`/`13`/`16`), puede reemplazarlos en `fotos/` y ejecutar `npm run photos:process && npm run photos:verify` para regenerar derivados a `1920px` q88 sin metadatos.

@@ -51,6 +51,16 @@
   --max-content: 82rem;
   --max-letter: 38rem;
 
+  /* Safe Zones del Viewport (contrato compartido TopBar / FilmOverlay / FilmHud / 3D / 2D) */
+  --safe-top: max(12px, env(safe-area-inset-top));
+  --safe-bottom: max(12px, env(safe-area-inset-bottom));
+  --topbar-height-mobile: 56px;
+  --topbar-height-desktop: 64px;
+  --topbar-height: var(--topbar-height-mobile);
+  --hud-height-mobile: 64px;
+  --hud-height-desktop: 68px;
+  --hud-height: var(--hud-height-mobile);
+
   /* Radios arquitectónicos */
   --radius-frame: 3px;
   --radius-btn: 4px;
@@ -81,4 +91,11 @@
   --dur-focus: 900ms;
   --dur-intro: 1200ms;
   --dur-finale: 1400ms;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --topbar-height: var(--topbar-height-desktop);
+    --hud-height: var(--hud-height-desktop);
+  }
 }

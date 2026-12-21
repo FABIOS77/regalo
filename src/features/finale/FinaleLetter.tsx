@@ -1,5 +1,5 @@
 import { Images, RotateCcw } from 'lucide-react';
-import { storyContent } from '../../content/story';
+import { filmTimeline, storyContent } from '../../content/story';
 import type { MemoryPhoto } from '../../content/types';
 import { resolveAssetUrl } from '../../utils/assets';
 import styles from './FinaleLetter.module.css';
@@ -21,18 +21,20 @@ export function FinaleLetter({
   onReplay,
   onExplore,
 }: FinaleLetterProps) {
+  const closingStatement = filmTimeline.sceneById['la-historia-continua'].statement;
+
   if (!showLetterCard) {
     return (
       <section className={styles.statementScreen} aria-labelledby="finale-title">
         <span className="sr-only" aria-live="polite">
-          {storyContent.finale.title}. {storyContent.scenes[6].statement}
+          {storyContent.finale.title}. {closingStatement}
         </span>
         <div className={styles.statementOnly}>
           <p className={styles.eyebrow}>{storyContent.finale.eyebrow}</p>
           <h1 id="finale-title" tabIndex={-1} className={styles.statementTitle}>
             {storyContent.finale.title}
           </h1>
-          <p className={styles.statementText}>{storyContent.scenes[6].statement}</p>
+          <p className={styles.statementText}>{closingStatement}</p>
         </div>
       </section>
     );
@@ -65,7 +67,7 @@ export function FinaleLetter({
         <h1 id="finale-title" tabIndex={-1} className={styles.title}>
           {storyContent.finale.title}
         </h1>
-        <p className={styles.bridgeLine}>{storyContent.scenes[6].statement}</p>
+        <p className={styles.bridgeLine}>{closingStatement}</p>
         <div className={styles.rule} aria-hidden="true" />
 
         <div className={styles.letter}>

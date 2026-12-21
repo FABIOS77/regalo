@@ -52,6 +52,10 @@ export interface MemoryPhoto {
   lowResolution?: boolean;
   /** Marks extreme aspect ratios so 2D/3D containers never clip important subjects */
   preserveFullFrame?: boolean;
+  /** Optional minimum display duration in seconds for adaptive film pacing */
+  minDurationSec?: number;
+  /** Optional explicit duration override in seconds for adaptive film pacing */
+  readingDurationSec?: number;
 }
 
 export interface AudioConfig {
@@ -65,10 +69,8 @@ export interface AudioConfig {
   label: string;
 }
 
-export interface StorySceneBeat {
+export interface StoryBeatDraft {
   photoId: string;
-  startSec: number;
-  endSec: number;
   /** Overrides photo.caption as the film narrative subtitle when provided */
   subtitleOverride?: string;
   /** Special visual bridge (e.g. foto-08 cake "32" -> "35") */
@@ -77,6 +79,32 @@ export interface StorySceneBeat {
     to: string;
     message: string;
   };
+  /** Optional minimum beat duration in seconds */
+  minDurationSec?: number;
+  /** Optional explicit beat duration override in seconds */
+  readingDurationSec?: number;
+}
+
+export interface StorySceneDraft {
+  id: StorySceneId;
+  order: number;
+  label: string;
+  /** Compact chapter title for narrow mobile headers (< 640px) to prevent ellipsis truncation */
+  shortLabel: string;
+  statement?: string;
+  epigraph?: string;
+  /** Optional minimum duration in seconds (useful for beat-less opening/closing scenes) */
+  minDurationSec?: number;
+  /** Optional explicit duration override in seconds */
+  readingDurationSec?: number;
+  beats: StoryBeatDraft[];
+}
+
+export interface StorySceneBeat extends StoryBeatDraft {
+  startSec: number;
+  endSec: number;
+  durationSec: number;
+  wordCount: number;
 }
 
 export interface StorySceneDefinition {
@@ -84,20 +112,47 @@ export interface StorySceneDefinition {
   order: number;
   startSec: number;
   endSec: number;
+  durationSec: number;
   label: string;
+  shortLabel: string;
   statement?: string;
   epigraph?: string;
   beats: StorySceneBeat[];
 }
 
+export interface TimelineStop {
+  id: string;
+  sceneId: StorySceneId;
+  photoId: string | null;
+  startSec: number;
+  endSec: number;
+  durationSec: number;
+}
+
+export interface ComputedFilmTimeline {
+  scenes: StorySceneDefinition[];
+  sceneById: Record<StorySceneId, StorySceneDefinition>;
+  stops: TimelineStop[];
+  sceneMarkersSec: number[];
+  totalDurationSec: number;
+  endingStartSec: number;
+  letterRevealSec: number;
+  completedSec: number;
+}
+
 export interface AnniversaryContent {
   siteTitle: string;
   brandLabel: string;
+  /** Full editorial header title for tablet/desktop (>= 640px) */
+  fullTitle: string;
+  /** Compact editorial header title for narrow mobile viewports (< 480px) */
+  shortTitle: string;
   heroPhotoId: string;
   navigation: {
     allLabel: string;
     finaleTabLabel: string;
     backToFilmLabel: string;
+    backToFilmShortLabel: string;
     skipToContentLabel: string;
   };
   controls: {

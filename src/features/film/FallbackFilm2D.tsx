@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { anniversaryContent } from '../../content/anniversary';
+import { orderedPhotos } from '../../content/photos';
 import type { MemoryPhoto, StorySceneDefinition } from '../../content/types';
 import { resolveAssetUrl } from '../../utils/assets';
 import styles from './FallbackFilm2D.module.css';
@@ -10,15 +11,29 @@ interface FallbackFilm2DProps {
 }
 
 /**
- * Full 2D HTML/SVG adaptation of the H08 short film.
- * Used gracefully when WebGL is unavailable, context is lost, or `prefers-reduced-motion` is enabled.
+ * Full 2D HTML/SVG adaptation of the commemorative short film.
+ * Driven by the exact same dynamic timeline as WebGL, loads full-resolution assets,
+ * frames photographs strictly inside the upper-center safe zone (12%-60% on portrait mobile),
+ * and renders a gentle CSS starfield that settles statically under `prefers-reduced-motion`.
  */
 export function FallbackFilm2D({ scene, photo }: FallbackFilm2DProps) {
   const [failedId, setFailedId] = useState<string | null>(null);
 
+  // Preload the next full-resolution photo so transitions stay crisp in 2D mode
+  useEffect(() => {
+    if (!photo) return;
+    const idx = orderedPhotos.findIndex((p) => p.id === photo.id);
+    const nextPhoto = idx >= 0 ? orderedPhotos[idx + 1] : null;
+    if (!nextPhoto) return;
+    const img = new Image();
+    img.src = resolveAssetUrl(nextPhoto.src);
+  }, [photo]);
+
   if (scene.order === 1 || scene.order === 7) {
     return (
       <div className={styles.stage} aria-hidden="true">
+        <div className={styles.starfield} aria-hidden="true" />
+        <div className={styles.starfieldWarm} aria-hidden="true" />
         <div className={styles.numeralWrap}>
           <svg
             className={styles.numeralSvg}
@@ -70,7 +85,9 @@ export function FallbackFilm2D({ scene, photo }: FallbackFilm2DProps) {
   const hasError = photo && failedId === photo.id;
 
   return (
-    <div className={`${styles.stage} ${isWater ? styles.sceneWater : ''}`}>
+    <div className={`${styles.stage} ${styles.stagePhoto} ${isWater ? styles.sceneWater : ''}`}>
+      <div className={styles.starfield} aria-hidden="true" />
+      <div className={styles.starfieldWarm} aria-hidden="true" />
       {photo && (
         <figure
           key={photo.id}

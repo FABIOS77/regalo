@@ -5,20 +5,65 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4.75rem var(--gutter) 7.5rem;
+  padding:
+    calc(var(--topbar-height) + var(--safe-top) + 10px)
+    var(--gutter)
+    calc(var(--hud-height) + var(--safe-bottom) + 128px);
   background:
-    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(201, 169, 110, 0.08) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 58% at 50% 40%, rgba(201, 169, 110, 0.09) 0%, transparent 62%),
     var(--bg-void);
   overflow: hidden;
 }
 
+.stagePhoto {
+  align-items: center;
+}
+
 .sceneWater {
   background:
-    radial-gradient(ellipse 68% 58% at 50% 45%, rgba(110, 148, 190, 0.1) 0%, transparent 64%),
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(110, 148, 190, 0.12) 0%, transparent 64%),
     #091119;
 }
 
+/* Layered warm CSS starfield (static under prefers-reduced-motion) */
+.starfield,
+.starfieldWarm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.starfield {
+  background-image:
+    radial-gradient(2px 2px at 14% 20%, rgba(248, 243, 234, 0.8) 0%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 31% 14%, rgba(228, 209, 172, 0.72) 0%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 56% 16%, rgba(248, 243, 234, 0.7) 0%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 78% 24%, rgba(228, 209, 172, 0.75) 0%, transparent 100%),
+    radial-gradient(2px 2px at 88% 44%, rgba(248, 243, 234, 0.62) 0%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 20% 62%, rgba(228, 209, 172, 0.62) 0%, transparent 100%),
+    radial-gradient(2px 2px at 69% 70%, rgba(248, 243, 234, 0.56) 0%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 9% 78%, rgba(201, 169, 110, 0.55) 0%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 82% 58%, rgba(228, 209, 172, 0.58) 0%, transparent 100%);
+  opacity: 0.85;
+  animation: starTwinkle 7.5s ease-in-out infinite alternate;
+}
+
+.starfieldWarm {
+  background-image:
+    radial-gradient(2.4px 2.4px at 25% 30%, rgba(201, 169, 110, 0.72) 0%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 46% 11%, rgba(248, 243, 234, 0.66) 0%, transparent 100%),
+    radial-gradient(2.4px 2.4px at 67% 34%, rgba(228, 209, 172, 0.64) 0%, transparent 100%),
+    radial-gradient(2px 2px at 84% 66%, rgba(201, 169, 110, 0.56) 0%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 40% 66%, rgba(228, 209, 172, 0.55) 0%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 92% 16%, rgba(248, 243, 234, 0.62) 0%, transparent 100%);
+  opacity: 0.76;
+  animation: starTwinkle 10.5s ease-in-out 2.1s infinite alternate;
+}
+
 .numeralWrap {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -34,12 +79,14 @@
 
 .photoFrame {
   position: relative;
+  z-index: 1;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  max-width: min(92vw, 58rem);
+  max-width: min(92vw, 56rem);
   max-height: 100%;
-  padding: clamp(0.55rem, 1.8vw, 0.9rem);
+  padding: clamp(0.45rem, 1.5vw, 0.85rem);
   border-radius: var(--radius-frame);
   background: var(--bg-mat);
   border: 1px solid var(--border-gold);
@@ -49,7 +96,7 @@
 
 .photoFrameCompact {
   max-width: min(88vw, 480px);
-  padding: clamp(0.9rem, 3vw, 1.65rem);
+  padding: clamp(0.8rem, 2.8vw, 1.5rem);
 }
 
 .photo {
@@ -57,7 +104,8 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: calc(100svh - 14rem);
+  max-height: calc(100vh - var(--topbar-height) - var(--hud-height) - 180px);
+  max-height: calc(100dvh - var(--topbar-height) - var(--hud-height) - 180px);
   object-fit: contain;
   border-radius: 2px;
 }
@@ -73,14 +121,30 @@
   text-align: center;
 }
 
-@media (max-height: 520px) and (orientation: landscape) {
-  .stage {
-    padding-top: 3.8rem;
-    padding-bottom: 5.5rem;
+@media (max-width: 639px) and (orientation: portrait) {
+  .stagePhoto {
+    /* Reserves 12%-60% upper-center block right above the elevated 62%-82% caption card */
+    padding:
+      calc(var(--topbar-height) + var(--safe-top) + 14px)
+      var(--gutter)
+      calc(var(--hud-height) + var(--safe-bottom) + clamp(174px, 31dvh, 260px));
   }
 
   .photo {
-    max-height: calc(100svh - 10rem);
+    max-height: 46vh;
+    max-height: 46dvh;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .stage {
+    padding-top: calc(44px + var(--safe-top) + 4px);
+    padding-bottom: calc(48px + var(--safe-bottom) + 64px);
+  }
+
+  .photo {
+    max-height: calc(100vh - 180px);
+    max-height: calc(100dvh - 180px);
   }
 }
 
@@ -95,7 +159,22 @@
   }
 }
 
+@keyframes starTwinkle {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .starfield,
+  .starfieldWarm {
+    animation: none !important;
+    opacity: 0.55;
+  }
+
   .numeralWrap,
   .photoFrame {
     animation-duration: 180ms !important;
